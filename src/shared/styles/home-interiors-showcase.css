@@ -1,0 +1,262 @@
+/* Inspiration gallery — native horizontal scroller + ellipse curve masks (Figma Group 8). */
+
+/*
+ * Top gap: title sits ~4rem below the previous section (ellipse zone is not extra pad).
+ * Bottom → Gallery: exactly --layout-gap-y (120px). Gallery section uses pt-0.
+ */
+.sp-hi.sp-section {
+  background: var(--color-surface, var(--surface));
+  padding-top: var(--space-9); /* 4rem */
+  padding-bottom: 0;
+}
+
+.sp-hi-gallery {
+  /* Curve geometry as % of the scroller/frame height — tunable per breakpoint. */
+  --curve-w: 106%;
+  /* Mobile: subtle ~8% dip into the frame */
+  --curve-h: 12%;
+  --curve-top: -4%;
+  --curve-bottom: -3%;
+  --slide-w: 78vw;
+  --hi-caption-top: 45%;
+  --hi-caption-fade: 250ms;
+  --hi-header-to-scroller: 1.25rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: clip;
+  /*
+   * Exactly 120px under the stage before Gallery.
+   * (Do not use --curve-h % here — padding % resolves against width, which
+   * was inflating this to ~150px.) Bottom ellipse sits inside this band.
+   */
+  padding-bottom: var(--layout-gap-y);
+}
+
+@media (min-width: 768px) {
+  .sp-hi-gallery {
+    --curve-h: 14%;
+    --curve-top: -8%;
+    --curve-bottom: -5%;
+    --slide-w: 56vw;
+    --hi-header-to-scroller: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sp-hi-gallery {
+    --curve-w: 106%;
+    --curve-h: 19.7%;
+    --curve-top: -11.8%;
+    --curve-bottom: -6.8%;
+    /* 732px @ 1728 → clamp(16rem, 42.36vw, 45.75rem) */
+    --slide-w: clamp(16rem, 42.36vw, 45.75rem);
+    /* Eyebrow → scroller/frame top ≈ 30px at 1728 */
+    --hi-header-to-scroller: 1.875rem;
+  }
+}
+
+/* Header in normal flow ABOVE the scroller — never overlaps image pixels. */
+.sp-hi-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-4);
+  margin-bottom: var(--hi-header-to-scroller);
+}
+
+.sp-hi-header .type-eyebrow {
+  color: var(--color-text-secondary, var(--text-secondary));
+}
+
+/* Frame = scroller box. Ellipses are positioned relative to THIS box only. */
+.sp-hi-stage {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  aspect-ratio: 1728 / 900;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.sp-hi-scroller {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Stop at the first/last slide — no rubber-band past the image set. */
+  overscroll-behavior-x: none;
+  /* Snap handled by Lenis.scrollTo — CSS snap fights smooth lerp. */
+  scroll-snap-type: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-inline: 0;
+  cursor: grab;
+  outline: none;
+}
+
+.sp-hi-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.sp-hi-scroller:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.sp-hi-scroller.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.sp-hi-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-5);
+  height: 100%;
+  width: max-content;
+  min-height: 100%;
+}
+
+/* Ellipses: above slides, below header + a11y controls. Dip into the frame.
+ * left -3% + width 106% matches Figma; lower arc ≈ 7.9% of H into the frame at center. */
+.sp-hi-curve {
+  position: absolute;
+  left: -3%;
+  z-index: 2;
+  width: var(--curve-w);
+  height: var(--curve-h);
+  border-radius: 50%;
+  background: var(--color-surface, var(--surface));
+  pointer-events: none;
+}
+
+.sp-hi-curve--top {
+  top: var(--curve-top);
+}
+
+.sp-hi-curve--bottom {
+  bottom: var(--curve-bottom);
+}
+
+.sp-hi-slide {
+  position: relative;
+  z-index: 0;
+  flex: 0 0 var(--slide-w);
+  width: var(--slide-w);
+  height: 100%;
+  border-radius: var(--radius-none);
+  overflow: hidden;
+}
+
+.sp-hi-slide img {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sp-hi-caption {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: var(--hi-caption-top);
+  translate: -50% -50%;
+  display: flex;
+  width: min(100%, 22rem);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+  text-align: center;
+  color: var(--color-on-photo, var(--on-photo));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--hi-caption-fade) ease;
+  text-shadow: 0 0 0.75rem rgb(255 255 255 / 0.55);
+}
+
+.sp-hi-slide[data-active="true"] .sp-hi-caption {
+  opacity: 1;
+}
+
+.sp-hi-caption-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--type-heading-3-weight);
+  font-size: var(--type-heading-3-size);
+  line-height: var(--type-heading-3-line-height);
+  letter-spacing: var(--type-heading-3-tracking);
+  color: var(--color-on-photo, var(--on-photo));
+}
+
+.sp-hi-caption-subtitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: var(--type-body-s-weight);
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-line-height);
+  letter-spacing: var(--type-body-s-tracking);
+  color: var(--color-on-photo, var(--on-photo));
+}
+
+.sp-hi-controls {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sp-hi-control {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+}
+
+.sp-hi-control--prev {
+  left: var(--space-2);
+}
+
+.sp-hi-control--next {
+  right: var(--space-2);
+}
+
+.sp-hi-control:focus-visible {
+  color: var(--color-on-photo, var(--on-photo));
+  background: color-mix(in srgb, var(--color-surface, var(--surface)) 85%, transparent);
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-hi-gallery {
+    --hi-caption-fade: 0ms;
+  }
+
+  .sp-hi-caption {
+    transition: none;
+  }
+
+  .sp-hi-scroller {
+    scroll-behavior: auto;
+  }
+}

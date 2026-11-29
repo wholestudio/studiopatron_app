@@ -11,6 +11,8 @@ export const routes = {
   blog: "/blog",
   article: (slug: string) => `/blog/${slug}`,
   contact: "/contact",
+  refer: "/refer",
+  career: "/career",
   quote: "/quote",
   calculator: "/calculator",
   cart: "/cart",

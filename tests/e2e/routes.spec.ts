@@ -44,3 +44,20 @@ test("home page exposes skip link and landmark structure", async ({ page }) => {
   await expect(page.locator("#main-content")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("announcement can be dismissed and fits a narrow viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle");
+
+  const announcement = page.getByRole("complementary", { name: "Announcement" });
+  await expect(announcement).toContainText("Refer your Friends & Family Earn up 20%");
+  await expect(announcement.getByRole("button", { name: "Announcement options" })).toBeVisible();
+  await expect(announcement.getByRole("button", { name: "Dismiss announcement" })).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
+    .toBe(true);
+
+  await announcement.getByRole("button", { name: "Dismiss announcement" }).click();
+  await expect(announcement).toBeHidden();
+});

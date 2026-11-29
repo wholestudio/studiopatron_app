@@ -72,21 +72,28 @@ Constrained primitives in `shared/components/layout/`:
 
 | Primitive | Role |
 | --- | --- |
-| `Container` | Max-width page gutter (re-exports UI container) |
-| `LayoutSection` | Vertical rhythm wrapper |
-| `Grid` / `GridItem` | Responsive column grids |
+| `Section` | Vertical rhythm (foundation section padding scale) |
+| `Container` (layout) | Max-width page grid (4/8/12) |
+| `Container` (ui) | Simple max-width shell box for footer/catalog/auth |
+| `Panel` | Extra inset inside a page container |
+| `Grid` / `GridItem` | Optional Tailwind column helpers |
 | `pageLayouts` / `layoutColumns` | Named vocabulary: full, split, three-column, gallery, editorial, … |
 | `CatalogPage`, `DetailPageShell`, `PageHeader` | Existing storefront shells |
 
 **Not** an Indore Bootstrap `PageRow`/`PageCol` port. Spatial only — no permissions, no API, no feature decisions.
 
-Titled marketing blocks may still use `shared/components/sections/Section` (title + description + children).
+Homepage marketing sections live beside the home route under `app/(marketing)/home/`.
+
+Site chrome follows the same nesting: `header` → `Section` → `Container` → `Panel`
+(header cancels default section padding with `py-0`). Mega-menus stay full-bleed
+siblings under the header, outside the container.
 
 ---
 
 ## Visual system
 
-- Theme tokens: `shared/theme/tokens.css` + `tokens.ts`
+- Foundation: `studio-patron-tokens-studio.json`
+- Theme tokens: `shared/theme/theme.css` + `tokens.ts`
 - App entry styles: `app/globals.css` imports shared theme
 - Tailwind utility classes with brand tokens (`paper`, `ink`, `bronze`)
 
