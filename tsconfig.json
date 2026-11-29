@@ -31,5 +31,10 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "tests/e2e"]
+  "exclude": [
+    "node_modules",
+    "tests/e2e",
+    "web",
+    "rec_frontend"
+  ]
 }

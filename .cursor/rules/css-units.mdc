@@ -1,0 +1,40 @@
+---
+description: CSS units and responsive sizing strategy for Studio Patron
+alwaysApply: true
+---
+
+# CSS Units & Responsive Sizing
+
+Choose units by sizing behavior. Do not force one unit everywhere.
+
+## Unit selection
+
+| Unit | Use for |
+| --- | --- |
+| **rem** | Typography, section spacing, padding/margins, grid gaps, border-radius, consistent component dimensions. Prefer existing `--space-*` / type tokens (rem). |
+| **px** | Borders, focus outlines, shadows, fine decorative details, media-query breakpoints. |
+| **em** | Button padding / icon size relative to the component’s own font-size. |
+| **%** | Fluid widths, responsive images, parent-relative layout. |
+| **fr** | CSS Grid columns; prefer `fr` + `minmax()` over hard-coded column widths. |
+| **vw / vh / svh / dvh** | Heroes and viewport-tied layouts only; avoid overflow on mobile. |
+| **clamp()** | Fluid headings, section padding, and other min/max-bounded scales (prefer over extra breakpoints when possible). |
+
+## Token rules
+
+- Reuse existing design tokens; do not invent parallel values in another unit.
+- Preserve the spacing scale (`--space-0`…`13`). Convert to rem in CSS; Tokens Studio JSON stays unitless numbers.
+- Never change the root font-size just to simplify rem math.
+- Do not use arbitrary Tailwind values when a token/utility already exists.
+- Borders stay **px** (`--border-hairline`, `--border-focus`, `--border-card`).
+
+## Layout
+
+- Grid + `fr` for proportional structure; Flexbox for alignment.
+- `max-width` / `min-width` for constraints; `aspect-ratio` for media.
+- Media queries only when layout or interaction must change.
+
+## Tailwind
+
+- Prefer theme tokens and existing utilities.
+- Arbitrary values only when no token covers the need.
+- Complex motion/interaction → component-scoped CSS when utilities are impractical.

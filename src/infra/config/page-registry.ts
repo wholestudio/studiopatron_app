@@ -57,12 +57,6 @@ export const pages = {
     feature: "design-ideas",
     type: "catalog",
   },
-  designIdeaCategory: {
-    id: "design-idea-category",
-    path: "/design-ideas/[category]",
-    feature: "design-ideas",
-    type: "catalog",
-  },
   designIdeaDetail: {
     id: "design-idea-detail",
     path: "/design-ideas/[slug]",
@@ -97,6 +91,18 @@ export const pages = {
     id: "contact",
     path: "/contact",
     feature: "leads",
+    type: "marketing",
+  },
+  refer: {
+    id: "refer",
+    path: "/refer",
+    feature: "leads",
+    type: "marketing",
+  },
+  career: {
+    id: "career",
+    path: "/career",
+    feature: "about",
     type: "marketing",
   },
   quote: {

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Figtree, Newsreader } from "next/font/google";
+import { Cormorant_Garamond, Figtree, Jost } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { Footer } from "@/shared/components/footer";
+import { AnnouncementBar } from "@/shared/components/announcement-bar";
 import { Header } from "@/shared/components/header";
 import { Main } from "@/shared/components/layout/main";
 import { SkipLink } from "@/shared/components/layout/skip-link";
@@ -15,13 +16,23 @@ import "./globals.css";
 
 const figtree = Figtree({
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
   variable: "--font-figtree",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-newsreader",
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-jost",
   display: "swap",
 });
 
@@ -53,11 +64,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang={siteConfig.language} className={`${figtree.variable} ${newsreader.variable} h-full antialiased`}>
+    <html
+      lang={siteConfig.language}
+      className={`${figtree.variable} ${cormorant.variable} ${jost.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
         <AppProviders>
           <JsonLdScript data={[websiteJsonLd(), organizationJsonLd()]} />
           <SkipLink />
+          <AnnouncementBar />
           <Header />
           <Main>{children}</Main>
           <Footer />

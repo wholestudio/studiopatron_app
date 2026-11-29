@@ -1,0 +1,789 @@
+/*
+ * Studio Patron theme.
+ * Foundation: studio-patron-tokens-studio.json (and public/images copy). Do not invent
+ * brand hex; brand-* stay aliases until design finalizes them.
+ * Runtime CSS variables are the source the page reads; tokens.ts mirrors them for TS.
+ * Values below the foundation block are app/component extensions (header, menus, button).
+ */
+:root {
+  --surface: #ffffff;
+  --surface-alt: #f6f5f3;
+  --surface-sunken: #edebe7;
+  --surface-inverse: #0e0e0e;
+  --line: #e4e1dc;
+  --line-strong: #8f8b85;
+  --text-primary: #0e0e0e;
+  --text-secondary: #5a5854;
+  --text-disabled: #aeaba6;
+  --text-inverse: #ffffff;
+  --text-inverse-secondary: #c4c1bc;
+  --brand-primary: var(--text-primary);
+  --brand-secondary: var(--surface-alt);
+  --on-brand-primary: var(--surface);
+  --focus-ring: #0e0e0e;
+  --overlay-scrim: rgba(14, 14, 14, 0.55);
+  --feedback-error: #a3261c;
+  --feedback-success: #1f6b43;
+  --feedback-warning: #8a5300;
+  /* App extensions — not in Tokens Studio foundation. */
+  --button-primary: #171a20;
+  --primary-300: #6d6d6d;
+  --dropdown-muted: #5c5e62;
+  --dropdown-divider: #e2e2e280;
+  --black-60: #666666;
+  --black-40: #999999;
+  /* Theme-invariant ink for text over photos (does not flip in dark theme). */
+  --on-photo: #0e0e0e;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --surface: #0e0e0e;
+  --surface-alt: #161615;
+  --surface-sunken: #1f1e1c;
+  --surface-inverse: #ffffff;
+  --line: #2c2b29;
+  --line-strong: #6e6a65;
+  --text-primary: #ffffff;
+  --text-secondary: #b5b2ad;
+  --text-disabled: #5f5c58;
+  --text-inverse: #0e0e0e;
+  --text-inverse-secondary: #4f4c48;
+  --focus-ring: #ffffff;
+  --overlay-scrim: rgba(0, 0, 0, 0.65);
+  --feedback-error: #ff8a7f;
+  --feedback-success: #7fd0a3;
+  --feedback-warning: #f2b866;
+  /* Keep photo captions dark on imagery in both themes. */
+  --on-photo: #0e0e0e;
+  color-scheme: dark;
+}
+
+/* Existing utility names resolve to the semantic tokens above. */
+:root {
+  --paper: var(--surface);
+  --paper-elevated: var(--surface-alt);
+  --ink: var(--text-primary);
+  --ink-muted: var(--text-secondary);
+  --stone: var(--text-secondary);
+  --linen: var(--surface-sunken);
+  --bronze: var(--brand-primary);
+  --bronze-hover: var(--brand-primary);
+  --gold: var(--brand-primary);
+  --danger: var(--feedback-error);
+  --white: var(--surface);
+  --ink-900: var(--surface-inverse);
+  --ink-700: var(--text-primary);
+  --ink-500: var(--text-secondary);
+  --ink-300: var(--text-inverse-secondary);
+  --ink-200: var(--text-inverse-secondary);
+  --ink-100: var(--text-inverse);
+  --navigation-text: var(--text-primary);
+  --gray-300: var(--line);
+  --gold-500: var(--brand-primary);
+  --bronze-500: var(--brand-primary);
+  --icon-black: var(--text-primary);
+}
+
+:root {
+  /* rem: spacing, type, radii, layout gaps. px: borders, shadows, breakpoints. */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 7rem;
+  --space-12: 10rem;
+  --space-13: 15rem;
+
+  /* Component layout metrics (Figma screens) — not foundation spacing. */
+  --header-padding-y: 0.9375rem;
+  --announcement-bar-height: 2.3125rem;
+  --header-group-gap: 3.75rem;
+  --header-logo-to-nav: var(--header-group-gap);
+  --header-nav-gap: var(--space-5);
+  --header-nav-item-padding: var(--space-3);
+  --header-nav-item-padding-x: var(--header-nav-item-padding);
+  --header-nav-item-padding-top: var(--header-nav-item-padding);
+  --header-nav-item-padding-bottom: var(--header-nav-item-padding);
+  --header-nav-design-gap: 0.625rem;
+  --header-nav-design-radius: 6.25rem;
+  /* CTA → profile: 100px at desktop, tightens on smaller viewports */
+  --header-cta-to-profile: clamp(1.5rem, 4vw + 0.75rem, 6.25rem);
+  --header-profile-size: 1.5rem;
+
+  --dropdown-card-width: 14.825012rem;
+  --dropdown-card-height: 15.74486rem;
+  --dropdown-card-gap: 0.5rem;
+  --dropdown-image-height: 9.99486rem;
+  --dropdown-content-height: 5.25rem;
+  --dropdown-content-gap: 0.25rem;
+  --dropdown-title-height: 1.375rem;
+  --dropdown-footer-width: 8.538477rem;
+  --dropdown-footer-height: 1.125rem;
+  --dropdown-explore-top: 4.125rem;
+  --dropdown-explore-left: 3.143125rem;
+  --dropdown-col-gap: 9.375rem;
+  --dropdown-row-gap: 2.0625rem;
+  --dropdown-padding-top: 2.1875rem;
+  --dropdown-padding-bottom: 3rem;
+  --dropdown-padding-left: 8.9375rem;
+  --dropdown-divider-width: 0.25rem;
+  --dropdown-divider-height: 24.625rem;
+  --dropdown-divider-radius: 1.25rem;
+  --dropdown-divider-padding-top: 5.5rem;
+  --dropdown-divider-padding-bottom: 8.9375rem;
+  --dropdown-divider-gap: 3.3625rem;
+  --dropdown-copy-gap: 1.375rem;
+  --dropdown-copy-width: 20.625rem;
+  --dropdown-copy-height: 5.5rem;
+  --dropdown-copy-padding-top: 7.5625rem;
+  --dropdown-copy-right: 8.5rem;
+  --cities-padding-left: 14.3125rem;
+  --cities-padding-top: 1.3125rem;
+  --cities-padding-bottom: 1.1875rem;
+  --cities-card-gap: 3.05rem;
+  --cities-divider-gap: 17.3625rem;
+  --cities-copy-gap: 3.0625rem;
+  --dropdown-panel-height: calc(
+    var(--dropdown-divider-padding-top) + var(--dropdown-divider-height) +
+      var(--dropdown-divider-padding-bottom)
+  );
+  --dropdown-min-width: calc(
+    var(--dropdown-padding-left) + (var(--dropdown-card-width) * 3) + (var(--dropdown-col-gap) * 2) +
+      var(--dropdown-divider-gap) + var(--dropdown-divider-width) + var(--dropdown-copy-gap) +
+      var(--dropdown-copy-width) + var(--dropdown-copy-right)
+  );
+}
+
+:root {
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  --type-display-xl-size: 3.5rem;
+  --type-display-xl-line-height: 3.375rem;
+  --type-display-xl-tracking: -0.025em;
+  --type-display-xl-weight: var(--font-weight-regular);
+
+  --type-display-l-size: 2.75rem;
+  --type-display-l-line-height: 2.875rem;
+  --type-display-l-tracking: -0.02em;
+  --type-display-l-weight: var(--font-weight-regular);
+
+  --type-heading-1-size: 2.5rem;
+  --type-heading-1-line-height: 2.75rem;
+  --type-heading-1-tracking: -0.02em;
+  --type-heading-1-weight: var(--font-weight-regular);
+
+  --type-heading-2-size: 2rem;
+  --type-heading-2-line-height: 2.375rem;
+  --type-heading-2-tracking: -0.015em;
+  --type-heading-2-weight: var(--font-weight-regular);
+
+  /* Centered section titles (marketing bands). */
+  --type-section-title-size: 3rem;
+  --type-section-title-line-height: 1.02;
+  --type-section-title-tracking: -0.012em;
+  --type-section-title-weight: var(--font-weight-medium);
+
+  --type-heading-3-size: 1.625rem;
+  --type-heading-3-line-height: 2rem;
+  --type-heading-3-tracking: -0.01em;
+  --type-heading-3-weight: var(--font-weight-medium);
+
+  --type-heading-4-size: 1.375rem;
+  --type-heading-4-line-height: 1.75rem;
+  --type-heading-4-tracking: -0.005em;
+  --type-heading-4-weight: var(--font-weight-medium);
+
+  --type-quote-size: 1.5rem;
+  --type-quote-line-height: 2rem;
+  --type-quote-tracking: 0em;
+  --type-quote-weight: var(--font-weight-regular);
+
+  --type-numeral-size: 3rem;
+  --type-numeral-line-height: 4.5rem;
+  --type-numeral-tracking: -0.02em;
+  --type-numeral-weight: var(--font-weight-regular);
+
+  --type-title-size: 1.125rem;
+  --type-title-line-height: 1.625rem;
+  --type-title-tracking: 0em;
+  --type-title-weight: var(--font-weight-medium);
+
+  --type-lead-size: 1.125rem;
+  --type-lead-line-height: 1.75rem;
+  --type-lead-tracking: 0em;
+  --type-lead-weight: var(--font-weight-light);
+
+  --type-body-size: 1rem;
+  --type-body-line-height: 1.625rem;
+  --type-body-tracking: 0em;
+  --type-body-weight: var(--font-weight-regular);
+
+  --type-body-s-size: 0.875rem;
+  --type-body-s-line-height: 1.375rem;
+  --type-body-s-tracking: 0em;
+  --type-body-s-weight: var(--font-weight-regular);
+
+  --type-caption-size: 0.75rem;
+  --type-caption-line-height: 1.125rem;
+  --type-caption-tracking: 0em;
+  --type-caption-weight: var(--font-weight-regular);
+
+  --type-eyebrow-size: 0.75rem;
+  --type-eyebrow-line-height: 1rem;
+  --type-eyebrow-tracking: 0.2em;
+  --type-eyebrow-weight: var(--font-weight-medium);
+
+  --type-label-button-size: 0.8125rem;
+  --type-label-button-line-height: 1rem;
+  --type-label-button-tracking: 0.14em;
+  --type-label-button-weight: var(--font-weight-medium);
+
+  --type-nav-size: 0.875rem;
+  --type-nav-line-height: 1.25rem;
+  --type-nav-tracking: 0.02em;
+  --type-nav-weight: var(--font-weight-regular);
+
+  --type-label-field-size: 0.8125rem;
+  --type-label-field-line-height: 1.125rem;
+  --type-label-field-tracking: 0.02em;
+  --type-label-field-weight: var(--font-weight-medium);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --type-display-xl-size: 5.5rem;
+    --type-display-xl-line-height: 5.25rem;
+    --type-display-l-size: 4rem;
+    --type-display-l-line-height: 4rem;
+    --type-heading-1-size: 3.25rem;
+    --type-heading-1-line-height: 3.5rem;
+    --type-heading-2-size: 2.5rem;
+    --type-heading-2-line-height: 2.875rem;
+    --type-heading-3-size: 1.875rem;
+    --type-heading-3-line-height: 2.25rem;
+    --type-heading-4-size: 1.5rem;
+    --type-heading-4-line-height: 1.875rem;
+    --type-quote-size: 1.75rem;
+    --type-quote-line-height: 2.375rem;
+    --type-numeral-size: 3.75rem;
+    --type-title-size: 1.25rem;
+    --type-title-line-height: 1.75rem;
+    --type-lead-size: 1.25rem;
+    --type-lead-line-height: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --type-display-xl-size: 7.5rem;
+    --type-display-xl-line-height: 7rem;
+    --type-display-l-size: 5.5rem;
+    --type-display-l-line-height: 5.5rem;
+    --type-heading-1-size: 4rem;
+    --type-heading-1-line-height: 4.25rem;
+    --type-heading-2-size: 3rem;
+    --type-heading-2-line-height: 3.375rem;
+    --type-heading-3-size: 2.25rem;
+    --type-heading-3-line-height: 2.625rem;
+    --type-heading-4-size: 1.75rem;
+    --type-heading-4-line-height: 2.125rem;
+    --type-quote-size: 2rem;
+    --type-quote-line-height: 2.625rem;
+    --type-numeral-size: 4.5rem;
+    --type-numeral-line-height: 4.5rem;
+  }
+}
+
+:root {
+  --bp-mobile: 0px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1280px;
+  --bp-wide: 1600px;
+
+  --grid-columns-mobile: 4;
+  --grid-gutter-mobile: 1rem;
+  --grid-margin-mobile: 1.25rem;
+  --grid-columns-tablet: 8;
+  --grid-gutter-tablet: 1.5rem;
+  --grid-margin-tablet: 2.5rem;
+  --grid-columns-desktop: 12;
+  --grid-gutter-desktop: 1.5rem;
+  --grid-margin-desktop: 5rem;
+  --grid-gutter-wide: 2rem;
+  --container-max: 100rem;
+  --container-max-width: var(--container-max);
+
+  /* Shared layout rhythm (Section / Container).
+   * Section applies half on each side (60px), so neighbors total 120px. */
+  --layout-gap-y: 7.5rem;
+
+  /* Home Interiors horizontal showcase (Figma). */
+  --hi-frame-width: 1728;
+  --hi-frame-height: 900;
+  --hi-ellipse-width: 1830;
+  --hi-ellipse-height: 177;
+  --hi-image-width: 732;
+  --hi-image-height: 900;
+  --layout-gap-x: 9rem;
+
+  /* Component metrics. The token set does not define control sizes. */
+  --control-height-sm: 2.25rem;
+  --control-height: 2.75rem;
+  --control-height-lg: 3rem;
+  --textarea-min-height: 8rem;
+  --button-height: 2.375rem;
+  --button-gap: 0.625rem;
+  --button-label-height: 0.875rem;
+}
+
+:root {
+  --radius-none: 0;
+  --radius-xs: 0.125rem;
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-full: 999px;
+  /* App extension — primary button corner from Figma button frame. */
+  --radius-button: 2.125rem;
+  /* App extension — closing CTA / large media frames (Figma 24px). */
+  --radius-l: 1.5rem;
+
+  --border-hairline: 1px;
+  --border-focus: 2px;
+  /* App extension — Why Us cards / plus button (Figma 1.25px). */
+  --border-card: 1.25px;
+  /* App extension — Experience thumbnails (Figma 3px inner). */
+  --border-thumb: 3px;
+
+  /* App extension — marketing section metrics from Figma. */
+  --marketing-card-gap: 1.25rem;
+  --marketing-step-copy-gap: 1.75rem;
+  --marketing-why-card-width: 26.25rem;
+  --marketing-why-card-height: 31.28125rem;
+  --marketing-experience-media-height: 48.5625rem;
+  --marketing-thumb-width: 11.4375rem;
+  --marketing-thumb-height: 7.625rem;
+  --marketing-thumb-inactive-opacity: 0.55;
+  --marketing-pagination-pill-width: 1.5rem;
+  --marketing-pagination-dot: 0.5rem;
+  --marketing-plus-size: 3rem;
+  --marketing-stepper-image-width: 48.1875rem;
+  --marketing-stepper-image-height: 26.375rem;
+  --marketing-stepper-copy-width: 22.875rem;
+  --marketing-header-max-experience: 54.25rem;
+  --marketing-header-max-how: 24.125rem;
+  --marketing-stepper-pad-x: 3.75rem;
+  --marketing-stepper-pad-y: 2.5rem;
+  --marketing-stepper-media-gap: 4.375rem;
+  --marketing-thumb-inset-right: 1.3125rem;
+  --marketing-thumb-inset-bottom: 2.4375rem;
+  --marketing-why-card-pad: 1.75rem;
+  --marketing-why-plus-inset: 1.5rem;
+  --marketing-why-title-size: 2.25rem;
+  --marketing-why-title-max: 19rem;
+  --marketing-closing-cta-height: 52.4375rem;
+  --marketing-closing-cta-width: 90.0625rem;
+  --marketing-closing-tracking: 0.04em;
+  --marketing-why-row-inset: 0.25rem;
+  --marketing-why-index-gap: 0.4375rem;
+  --marketing-closing-cta-content-top: 12%;
+  --marketing-closing-line-one-size: 3rem;
+  --marketing-closing-line-two-size: 4rem;
+  --marketing-stepper-arrow-size: 1.75rem;
+  --marketing-testimonial-avatar: 15.0625rem;
+  --marketing-testimonial-nav-gap: 1.875rem;
+  --marketing-testimonial-ba-width: 45.75rem;
+  --marketing-testimonial-ba-height: 45rem;
+  --marketing-testimonial-ba-half: 24.125rem;
+  --marketing-testimonial-copy-width: 42.0625rem;
+  --marketing-testimonial-quote-width: 30.3125rem;
+  --marketing-testimonial-copy-gap: 2rem;
+  --marketing-testimonial-row-gap: 3rem;
+  --marketing-faq-width: 49.9375rem;
+  --marketing-faq-item-height: 5.5rem;
+  --marketing-faq-border: 1.2px;
+  --marketing-cta-band-height: 38.75rem;
+  --marketing-cta-button-width: 14.9375rem;
+  --marketing-cta-button-height: 3rem;
+  --marketing-cta-headline-width: 50.4375rem;
+  --marketing-footer-height: 42.75rem;
+  --marketing-footer-logo-width: 21.125rem;
+  --marketing-footer-logo-height: 5.375rem;
+  --marketing-footer-columns-width: 53.75rem;
+  --marketing-footer-column-gap: 7.5rem;
+  --marketing-footer-pad-top: 6rem;
+  --marketing-footer-copyright-gap: 9.0625rem;
+  --marketing-seo-width: 92.75rem;
+  --marketing-seo-gap: 5rem;
+  --marketing-seo-body-size: 1.125rem;
+  --marketing-seo-body-line: 1.5;
+  --marketing-footer-copyright-size: 1.25rem;
+  --marketing-cta-button-tracking: 0.12em;
+  --marketing-fly-width: 90.0625rem;
+  --marketing-fly-height: 52.4375rem;
+  --marketing-fly-content-width: 41.3125rem;
+  --marketing-fly-content-gap: 2.75rem;
+  --marketing-fly-title-size: 4.5rem;
+  --marketing-fly-button-height: 2.625rem;
+
+  --shadow-overlay: 0 24px 64px 0 rgba(14, 14, 14, 0.14);
+  /* App extension — brands logo card. */
+  --shadow-brand-card: 0px 1px 12px 4px #e3e2e240;
+
+  /* Names already used by components, pointed at the tokens above. */
+  --radius-sm: var(--radius-s);
+  --radius-md: var(--radius-m);
+  --radius-lg: var(--radius-m);
+  --radius-pill: var(--radius-full);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-inverse-secondary: var(--text-inverse-secondary);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-on-brand-primary: var(--on-brand-primary);
+  --color-focus-ring: var(--focus-ring);
+  --color-overlay-scrim: var(--overlay-scrim);
+  --color-feedback-error: var(--feedback-error);
+  --color-feedback-success: var(--feedback-success);
+  --color-feedback-warning: var(--feedback-warning);
+  --color-button-primary: var(--button-primary);
+  --color-primary-300: var(--primary-300);
+  --color-dropdown-muted: var(--dropdown-muted);
+  --color-dropdown-divider: var(--dropdown-divider);
+  --color-black-60: var(--black-60);
+  --color-black-40: var(--black-40);
+  --color-on-photo: var(--on-photo);
+
+  --color-paper: var(--paper);
+  --color-paper-elevated: var(--paper-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-stone: var(--stone);
+  --color-linen: var(--linen);
+  --color-bronze: var(--bronze);
+  --color-bronze-hover: var(--bronze-hover);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+  --color-white: var(--white);
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-300: var(--ink-300);
+  --color-ink-200: var(--ink-200);
+  --color-ink-100: var(--ink-100);
+  --color-navigation-text: var(--navigation-text);
+  --color-gray-300: var(--gray-300);
+  --color-gold-500: var(--gold-500);
+  --color-bronze-500: var(--bronze-500);
+  --color-icon-black: var(--icon-black);
+}
+
+@theme inline {
+  --spacing: var(--space-1);
+
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1280px;
+  --breakpoint-wide: 1600px;
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-jost), "Jost", sans-serif;
+
+  --text-display-xl: var(--type-display-xl-size);
+  --text-display-xl--line-height: var(--type-display-xl-line-height);
+  --text-display-xl--font-weight: var(--type-display-xl-weight);
+  --text-display-xl--letter-spacing: var(--type-display-xl-tracking);
+
+  --text-display-l: var(--type-display-l-size);
+  --text-display-l--line-height: var(--type-display-l-line-height);
+  --text-display-l--font-weight: var(--type-display-l-weight);
+  --text-display-l--letter-spacing: var(--type-display-l-tracking);
+  --text-display-lg: var(--type-display-l-size);
+  --text-display-lg--line-height: var(--type-display-l-line-height);
+  --text-display-lg--font-weight: var(--type-display-l-weight);
+  --text-display-lg--letter-spacing: var(--type-display-l-tracking);
+
+  --text-heading-1: var(--type-heading-1-size);
+  --text-heading-1--line-height: var(--type-heading-1-line-height);
+  --text-heading-1--font-weight: var(--type-heading-1-weight);
+  --text-heading-1--letter-spacing: var(--type-heading-1-tracking);
+  --text-h1: var(--type-heading-1-size);
+  --text-h1--line-height: var(--type-heading-1-line-height);
+  --text-h1--font-weight: var(--type-heading-1-weight);
+  --text-h1--letter-spacing: var(--type-heading-1-tracking);
+
+  --text-heading-2: var(--type-heading-2-size);
+  --text-heading-2--line-height: var(--type-heading-2-line-height);
+  --text-heading-2--font-weight: var(--type-heading-2-weight);
+  --text-heading-2--letter-spacing: var(--type-heading-2-tracking);
+  --text-h2: var(--type-heading-2-size);
+  --text-h2--line-height: var(--type-heading-2-line-height);
+  --text-h2--font-weight: var(--type-heading-2-weight);
+  --text-h2--letter-spacing: var(--type-heading-2-tracking);
+
+  --text-heading-3: var(--type-heading-3-size);
+  --text-heading-3--line-height: var(--type-heading-3-line-height);
+  --text-heading-3--font-weight: var(--type-heading-3-weight);
+  --text-heading-3--letter-spacing: var(--type-heading-3-tracking);
+  --text-h3: var(--type-heading-3-size);
+  --text-h3--line-height: var(--type-heading-3-line-height);
+  --text-h3--font-weight: var(--type-heading-3-weight);
+  --text-h3--letter-spacing: var(--type-heading-3-tracking);
+
+  --text-heading-4: var(--type-heading-4-size);
+  --text-heading-4--line-height: var(--type-heading-4-line-height);
+  --text-heading-4--font-weight: var(--type-heading-4-weight);
+  --text-heading-4--letter-spacing: var(--type-heading-4-tracking);
+
+  --text-quote: var(--type-quote-size);
+  --text-quote--line-height: var(--type-quote-line-height);
+  --text-quote--font-weight: var(--type-quote-weight);
+  --text-quote--letter-spacing: var(--type-quote-tracking);
+
+  --text-numeral: var(--type-numeral-size);
+  --text-numeral--line-height: var(--type-numeral-line-height);
+  --text-numeral--font-weight: var(--type-numeral-weight);
+  --text-numeral--letter-spacing: var(--type-numeral-tracking);
+
+  --text-title: var(--type-title-size);
+  --text-title--line-height: var(--type-title-line-height);
+  --text-title--font-weight: var(--type-title-weight);
+  --text-title--letter-spacing: var(--type-title-tracking);
+
+  --text-lead: var(--type-lead-size);
+  --text-lead--line-height: var(--type-lead-line-height);
+  --text-lead--font-weight: var(--type-lead-weight);
+  --text-lead--letter-spacing: var(--type-lead-tracking);
+  --text-body-lg: var(--type-lead-size);
+  --text-body-lg--line-height: var(--type-lead-line-height);
+  --text-body-lg--font-weight: var(--type-lead-weight);
+  --text-body-lg--letter-spacing: var(--type-lead-tracking);
+
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-line-height);
+  --text-body--font-weight: var(--type-body-weight);
+  --text-body--letter-spacing: var(--type-body-tracking);
+
+  --text-body-s: var(--type-body-s-size);
+  --text-body-s--line-height: var(--type-body-s-line-height);
+  --text-body-s--font-weight: var(--type-body-s-weight);
+  --text-body-s--letter-spacing: var(--type-body-s-tracking);
+
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-line-height);
+  --text-caption--font-weight: var(--type-caption-weight);
+  --text-caption--letter-spacing: var(--type-caption-tracking);
+
+  --text-eyebrow: var(--type-eyebrow-size);
+  --text-eyebrow--line-height: var(--type-eyebrow-line-height);
+  --text-eyebrow--font-weight: var(--type-eyebrow-weight);
+  --text-eyebrow--letter-spacing: var(--type-eyebrow-tracking);
+
+  --text-label-button: var(--type-label-button-size);
+  --text-label-button--line-height: var(--type-label-button-line-height);
+  --text-label-button--font-weight: var(--type-label-button-weight);
+  --text-label-button--letter-spacing: var(--type-label-button-tracking);
+  --text-button: var(--type-label-button-size);
+  --text-button--line-height: var(--type-label-button-line-height);
+  --text-button--font-weight: var(--type-label-button-weight);
+  --text-button--letter-spacing: var(--type-label-button-tracking);
+
+  --text-nav: var(--type-nav-size);
+  --text-nav--line-height: var(--type-nav-line-height);
+  --text-nav--font-weight: var(--type-nav-weight);
+  --text-nav--letter-spacing: var(--type-nav-tracking);
+
+  --text-label-field: var(--type-label-field-size);
+  --text-label-field--line-height: var(--type-label-field-line-height);
+  --text-label-field--font-weight: var(--type-label-field-weight);
+  --text-label-field--letter-spacing: var(--type-label-field-tracking);
+}
+
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-weight: var(--type-display-xl-weight);
+  font-size: var(--type-display-xl-size);
+  line-height: var(--type-display-xl-line-height);
+  letter-spacing: var(--type-display-xl-tracking);
+}
+
+@utility type-display-l {
+  font-family: var(--font-display);
+  font-weight: var(--type-display-l-weight);
+  font-size: var(--type-display-l-size);
+  line-height: var(--type-display-l-line-height);
+  letter-spacing: var(--type-display-l-tracking);
+}
+
+@utility type-heading-1 {
+  font-family: var(--font-display);
+  font-weight: var(--type-heading-1-weight);
+  font-size: var(--type-heading-1-size);
+  line-height: var(--type-heading-1-line-height);
+  letter-spacing: var(--type-heading-1-tracking);
+}
+
+@utility type-heading-2 {
+  font-family: var(--font-display);
+  font-weight: var(--type-heading-2-weight);
+  font-size: var(--type-heading-2-size);
+  line-height: var(--type-heading-2-line-height);
+  letter-spacing: var(--type-heading-2-tracking);
+}
+
+@utility type-section-title {
+  font-family: var(--font-display);
+  font-weight: var(--type-section-title-weight);
+  font-size: var(--type-section-title-size);
+  line-height: var(--type-section-title-line-height);
+  letter-spacing: var(--type-section-title-tracking);
+  text-align: center;
+  color: var(--text-primary);
+}
+
+@utility type-heading-3 {
+  font-family: var(--font-display);
+  font-weight: var(--type-heading-3-weight);
+  font-size: var(--type-heading-3-size);
+  line-height: var(--type-heading-3-line-height);
+  letter-spacing: var(--type-heading-3-tracking);
+}
+
+@utility type-heading-4 {
+  font-family: var(--font-display);
+  font-weight: var(--type-heading-4-weight);
+  font-size: var(--type-heading-4-size);
+  line-height: var(--type-heading-4-line-height);
+  letter-spacing: var(--type-heading-4-tracking);
+}
+
+@utility type-quote {
+  font-family: var(--font-display);
+  font-weight: var(--type-quote-weight);
+  font-style: italic;
+  font-size: var(--type-quote-size);
+  line-height: var(--type-quote-line-height);
+  letter-spacing: var(--type-quote-tracking);
+}
+
+@utility type-numeral {
+  font-family: var(--font-display);
+  font-weight: var(--type-numeral-weight);
+  font-size: var(--type-numeral-size);
+  line-height: var(--type-numeral-line-height);
+  letter-spacing: var(--type-numeral-tracking);
+}
+
+@utility type-title {
+  font-family: var(--font-sans);
+  font-weight: var(--type-title-weight);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-line-height);
+  letter-spacing: var(--type-title-tracking);
+}
+
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-weight: var(--type-lead-weight);
+  font-size: var(--type-lead-size);
+  line-height: var(--type-lead-line-height);
+  letter-spacing: var(--type-lead-tracking);
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: var(--type-body-weight);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+  letter-spacing: var(--type-body-tracking);
+}
+
+@utility type-body-s {
+  font-family: var(--font-sans);
+  font-weight: var(--type-body-s-weight);
+  font-size: var(--type-body-s-size);
+  line-height: var(--type-body-s-line-height);
+  letter-spacing: var(--type-body-s-tracking);
+}
+
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-weight: var(--type-caption-weight);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line-height);
+  letter-spacing: var(--type-caption-tracking);
+}
+
+@utility type-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--type-eyebrow-weight);
+  font-size: var(--type-eyebrow-size);
+  line-height: var(--type-eyebrow-line-height);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+@utility type-label-button {
+  font-family: var(--font-sans);
+  font-weight: var(--type-label-button-weight);
+  font-size: var(--type-label-button-size);
+  line-height: var(--type-label-button-line-height);
+  letter-spacing: var(--type-label-button-tracking);
+  text-transform: uppercase;
+}
+
+@utility type-nav {
+  font-family: var(--font-sans);
+  font-weight: var(--type-nav-weight);
+  font-size: var(--type-nav-size);
+  line-height: var(--type-nav-line-height);
+  letter-spacing: var(--type-nav-tracking);
+}
+
+@utility type-label-field {
+  font-family: var(--font-sans);
+  font-weight: var(--type-label-field-weight);
+  font-size: var(--type-label-field-size);
+  line-height: var(--type-label-field-line-height);
+  letter-spacing: var(--type-label-field-tracking);
+}
+
+/*
+ * Tailwind theme keys use concrete foundation values (not var(--same-name)), so
+ * @theme does not create a circular self-reference. Keep these in sync with :root.
+ */
+@theme inline {
+  --radius-none: 0;
+  --radius-xs: 0.125rem;
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-full: 999px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-pill: 62.4375rem;
+
+  --shadow-overlay: 0 24px 64px 0 rgba(14, 14, 14, 0.14);
+  --shadow-brand-card: 0px 1px 12px 4px #e3e2e240;
+}

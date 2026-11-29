@@ -1,22 +1,25 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import { cn } from "@/shared/utils";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "accent" | "ghost";
   size?: "sm" | "md" | "lg";
+  icon?: ReactNode;
+  iconPosition?: "start" | "end";
 };
 
 const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-bronze text-paper hover:bg-bronze-hover",
-  secondary: "border border-ink/15 bg-paper-elevated text-ink hover:border-ink/30",
-  ghost: "text-ink hover:bg-linen/80",
+  primary: "sp-button--primary",
+  secondary: "sp-button--secondary",
+  accent: "sp-button--accent",
+  ghost: "sp-button--ghost",
 };
 
 const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-11 px-4 text-sm",
-  lg: "h-12 px-5 text-base",
+  sm: "sp-button--sm",
+  md: "sp-button--md",
+  lg: "sp-button--lg",
 };
 
 export function Button({
@@ -24,18 +27,20 @@ export function Button({
   variant = "primary",
   size = "md",
   type = "button",
+  icon,
+  iconPosition = "start",
+  children,
   ...props
 }: ButtonProps) {
   return (
     <button
       type={type}
-      className={cn(
-        "inline-flex items-center justify-center rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
-        variants[variant],
-        sizes[size],
-        className,
-      )}
+      className={cn("sp-button", variants[variant], sizes[size], className)}
       {...props}
-    />
+    >
+      {icon && iconPosition === "start" ? icon : null}
+      {children}
+      {icon && iconPosition === "end" ? icon : null}
+    </button>
   );
 }

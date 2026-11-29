@@ -12,6 +12,8 @@ const staticPaths = [
   routes.products,
   routes.blog,
   routes.contact,
+  routes.refer,
+  routes.career,
   routes.quote,
   routes.calculator,
 ];
