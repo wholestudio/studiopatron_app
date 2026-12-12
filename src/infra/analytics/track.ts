@@ -1,4 +1,8 @@
-import type { AnalyticsEventName, AnalyticsPayload, AnalyticsProperties } from "@/shared/types/analytics";
+import type {
+  AnalyticsEventName,
+  AnalyticsPayload,
+  AnalyticsProperties,
+} from '@/shared/types/analytics';
 
 export type AnalyticsProvider = {
   track(event: AnalyticsEventName, properties?: AnalyticsProperties): void;
@@ -9,9 +13,7 @@ export type AnalyticsProvider = {
 const queue: AnalyticsPayload[] = [];
 
 const noopProvider: AnalyticsProvider = {
-  track() {
-    // Provider is registered when an analytics vendor is connected.
-  },
+  track() {},
 };
 
 let provider: AnalyticsProvider = noopProvider;
@@ -29,7 +31,7 @@ export function track(event: AnalyticsEventName, properties?: AnalyticsPropertie
     event,
     properties,
     timestamp: Date.now(),
-    path: typeof window === "undefined" ? undefined : window.location.pathname,
+    path: typeof window === 'undefined' ? undefined : window.location.pathname,
   };
 
   if (provider === noopProvider) {

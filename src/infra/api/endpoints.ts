@@ -1,4 +1,4 @@
-import { API_VERSION } from "@/shared/constants/app";
+import { API_VERSION } from '@/shared/constants/app';
 
 const publicBase = `/api/${API_VERSION}/public`;
 const customerBase = `/api/${API_VERSION}/customer`;

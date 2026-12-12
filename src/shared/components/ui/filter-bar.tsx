@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 type FilterBarProps = {
   children?: ReactNode;
@@ -7,11 +7,13 @@ type FilterBarProps = {
 export function FilterBar({ children }: FilterBarProps) {
   return (
     <form
-      className="flex flex-col gap-3 rounded-lg border border-ink/10 bg-paper-elevated p-4 sm:flex-row sm:items-end"
+      className="border-ink/10 bg-paper-elevated flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-end"
       aria-label="Filters"
     >
       {children ?? (
-        <p className="text-sm text-ink-muted">Filters will appear here when catalog data is available.</p>
+        <p className="text-ink-muted text-sm">
+          Filters will appear here when catalog data is available.
+        </p>
       )}
     </form>
   );

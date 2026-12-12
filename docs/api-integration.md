@@ -83,15 +83,15 @@ Use for live filters, cart, forms, refetch, mutations. Client code still must no
 
 ## 3. Layer rules
 
-| Layer | Responsibility | May use | Must not |
-| --- | --- | --- | --- |
-| Page / UI | Render props / view-models; capture interaction | Feature components, shared UI, services (RSC only) or hooks (client) | `fetch`, `apiRequest`, `publicApi`, `customerApi`, business math |
-| hooks / `queries.ts` | Cache, loading, error, mutations | `services/`, `infra/query` keys | Call `api.ts` or HTTP clients; build URLs |
-| `services.ts` | Orchestration; DTO → view-model; normalize empty/unavailable | `api/`, DTO / view-model types | React, JSX, HTTP clients directly |
-| `api.ts` | Transport | `publicApi` / `customerApi`, endpoints, DTO types | React, empty-state UI logic, view-models |
-| DTO / model | Request/response contracts | `shared/types` or feature `types.ts` | UI components |
-| `httpClient` | Shared HTTP | `getApiUrl()`, errors | Feature UI knowledge |
-| `env` | `NEXT_PUBLIC_API_URL`, site URL, media host | Zod parsing in `infra/config/env.ts` | — |
+| Layer                | Responsibility                                               | May use                                                              | Must not                                                         |
+| -------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Page / UI            | Render props / view-models; capture interaction              | Feature components, shared UI, services (RSC only) or hooks (client) | `fetch`, `apiRequest`, `publicApi`, `customerApi`, business math |
+| hooks / `queries.ts` | Cache, loading, error, mutations                             | `services/`, `infra/query` keys                                      | Call `api.ts` or HTTP clients; build URLs                        |
+| `services.ts`        | Orchestration; DTO → view-model; normalize empty/unavailable | `api/`, DTO / view-model types                                       | React, JSX, HTTP clients directly                                |
+| `api.ts`             | Transport                                                    | `publicApi` / `customerApi`, endpoints, DTO types                    | React, empty-state UI logic, view-models                         |
+| DTO / model          | Request/response contracts                                   | `shared/types` or feature `types.ts`                                 | UI components                                                    |
+| `httpClient`         | Shared HTTP                                                  | `getApiUrl()`, errors                                                | Feature UI knowledge                                             |
+| `env`                | `NEXT_PUBLIC_API_URL`, site URL, media host                  | Zod parsing in `infra/config/env.ts`                                 | —                                                                |
 
 ---
 
@@ -113,11 +113,11 @@ Do **not**:
 
 ## 5. Environment
 
-| Variable / helper | Role |
-| --- | --- |
-| `NEXT_PUBLIC_API_URL` | Backend origin (no trailing slash) |
-| `getApiUrl()` | Resolved in `infra/config/env.ts`; used only inside `httpClient` |
-| Missing URL | `ApiConfigError` — services normalize to unavailable/empty for UI |
+| Variable / helper     | Role                                                              |
+| --------------------- | ----------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` | Backend origin (no trailing slash)                                |
+| `getApiUrl()`         | Resolved in `infra/config/env.ts`; used only inside `httpClient`  |
+| Missing URL           | `ApiConfigError` — services normalize to unavailable/empty for UI |
 
 Feature `api.ts` uses path helpers from `infra/api/endpoints.ts`, never absolute backend hosts.
 
@@ -135,13 +135,13 @@ infra/api/httpClient.ts  (apiRequest)
 Backend / CMS
 ```
 
-| Module | Role |
-| --- | --- |
-| `infra/api/httpClient.ts` | Base URL, headers, query, body, parse, errors |
-| `infra/api/publicApi.ts` | Anonymous catalog/content |
-| `infra/api/customerApi.ts` | Authenticated customer calls |
-| `infra/api/endpoints.ts` | Path helpers |
-| `infra/api/errors.ts` | `ApiError`, `ApiConfigError`, `isApiError` |
+| Module                     | Role                                          |
+| -------------------------- | --------------------------------------------- |
+| `infra/api/httpClient.ts`  | Base URL, headers, query, body, parse, errors |
+| `infra/api/publicApi.ts`   | Anonymous catalog/content                     |
+| `infra/api/customerApi.ts` | Authenticated customer calls                  |
+| `infra/api/endpoints.ts`   | Path helpers                                  |
+| `infra/api/errors.ts`      | `ApiError`, `ApiConfigError`, `isApiError`    |
 
 `httpClient` must not know business types (`Product`, `DesignIdea`, …).
 
@@ -149,11 +149,11 @@ Backend / CMS
 
 ## 7. Error and availability handling
 
-| Concern | Owner |
-| --- | --- |
-| HTTP status / parse errors | `httpClient` → `ApiError` / `ApiConfigError` |
-| Map errors → page states (`empty`, `unavailable`, `not_found`) | **services** |
-| Render those states | **UI** (props only) |
+| Concern                                                        | Owner                                        |
+| -------------------------------------------------------------- | -------------------------------------------- |
+| HTTP status / parse errors                                     | `httpClient` → `ApiError` / `ApiConfigError` |
+| Map errors → page states (`empty`, `unavailable`, `not_found`) | **services**                                 |
+| Render those states                                            | **UI** (props only)                          |
 
 UI must not branch on raw status codes or `ApiError` shapes when a view-model can express the state.
 

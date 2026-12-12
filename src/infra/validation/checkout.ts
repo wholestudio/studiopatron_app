@@ -1,6 +1,6 @@
-import { z } from "zod";
+import { z } from 'zod';
 
-import { emailSchema, requiredString } from "@/infra/validation/common";
+import { emailSchema, requiredString } from '@/infra/validation/common';
 
 export const checkoutSchema = z.object({
   email: emailSchema,

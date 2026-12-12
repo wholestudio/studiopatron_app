@@ -77,13 +77,13 @@ Files are **not** mandatory. Grow when the feature has real data/UI.
 
 ### Layer rules
 
-| Layer | May | Must not |
-| --- | --- | --- |
-| `api.ts` | `publicApi` / `customerApi`, DTOs | React, empty-state UI, business math |
-| `services.ts` | `api.ts`, types | HTTP clients directly; become a second backend |
-| `queries.ts` | **services only** | Call `api.ts`; required on every RSC page |
-| `components/` | shared UI + view-models | `fetch` / `apiRequest` / `publicApi` |
-| `index.ts` | Stable exports | Export every internal file |
+| Layer         | May                               | Must not                                       |
+| ------------- | --------------------------------- | ---------------------------------------------- |
+| `api.ts`      | `publicApi` / `customerApi`, DTOs | React, empty-state UI, business math           |
+| `services.ts` | `api.ts`, types                   | HTTP clients directly; become a second backend |
+| `queries.ts`  | **services only**                 | Call `api.ts`; required on every RSC page      |
+| `components/` | shared UI + view-models           | `fetch` / `apiRequest` / `publicApi`           |
+| `index.ts`    | Stable exports                    | Export every internal file                     |
 
 **No automatic mappers.** Shape DTOs in services; add `mappers.ts` only if transformation is large.
 
@@ -91,13 +91,13 @@ Files are **not** mandatory. Grow when the feature has real data/UI.
 
 ## Page patterns per feature
 
-| Pattern | Example | Owner |
-| --- | --- | --- |
-| Hub | `/design-ideas` | Feature service + components |
-| Category listing | `/design-ideas/[category]` | Same feature, category param |
-| Detail | `/design-ideas/[slug]` | Same feature |
-| Product list/detail | `/products`, `/products/[slug]` | `features/products` |
-| Editorial | `/blog/[slug]` | Blog/magazine capability |
+| Pattern             | Example                         | Owner                        |
+| ------------------- | ------------------------------- | ---------------------------- |
+| Hub                 | `/design-ideas`                 | Feature service + components |
+| Category listing    | `/design-ideas/[category]`      | Same feature, category param |
+| Detail              | `/design-ideas/[slug]`          | Same feature                 |
+| Product list/detail | `/products`, `/products/[slug]` | `features/products`          |
+| Editorial           | `/blog/[slug]`                  | Blog/magazine capability     |
 
 Do **not** invent a `UniversalPage` abstraction.
 
@@ -105,7 +105,7 @@ Do **not** invent a `UniversalPage` abstraction.
 
 ## Server-first vs client
 
-**Default:** RSC page → `await featureService()` → feature/shared UI  
+**Default:** RSC page → `await featureService()` → feature/shared UI
 
 **Client exception:** filters, carousels needing browser APIs, forms, cart mutations → Client Component + `queries.ts` → **services** (never `api.ts` directly)
 
@@ -114,7 +114,7 @@ Do **not** invent a `UniversalPage` abstraction.
 ## Public barrels
 
 ```ts
-import { getProductListPage, ProductCatalog } from "@/features/products";
+import { getProductListPage, ProductCatalog } from '@/features/products';
 ```
 
 Prefer barrels over deep imports for cross-boundary use.

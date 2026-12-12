@@ -1,6 +1,6 @@
-import type { MediaImage } from "@/shared/types/media";
+import type { MediaImage } from '@/shared/types/media';
 
-export type ContentStatus = "draft" | "published";
+export type ContentStatus = 'draft' | 'published';
 
 export type ContentSummary = {
   id: string;

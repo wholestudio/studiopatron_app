@@ -1,4 +1,4 @@
-import { EmptyState } from "@/shared/components/ui/empty-state";
+import { EmptyState } from '@/shared/components/ui/empty-state';
 
 export function CalculatorShell() {
   return (

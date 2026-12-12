@@ -1,6 +1,6 @@
-import Link from "next/link";
+import Link from 'next/link';
 
-import { cn } from "@/shared/utils";
+import { cn } from '@/shared/utils';
 
 type PaginationProps = {
   page: number;
@@ -18,23 +18,26 @@ export function Pagination({ page, pageCount, hrefForPage, className }: Paginati
   const next = page < pageCount ? hrefForPage(page + 1) : undefined;
 
   return (
-    <nav aria-label="Pagination" className={cn("flex items-center justify-center gap-4", className)}>
+    <nav
+      aria-label="Pagination"
+      className={cn('flex items-center justify-center gap-4', className)}
+    >
       {previous ? (
-        <Link href={previous} className="text-sm text-ink hover:underline">
+        <Link href={previous} className="text-ink text-sm hover:underline">
           Previous
         </Link>
       ) : (
-        <span className="text-sm text-stone">Previous</span>
+        <span className="text-stone text-sm">Previous</span>
       )}
-      <p className="text-sm text-ink-muted">
+      <p className="text-ink-muted text-sm">
         Page {page} of {pageCount}
       </p>
       {next ? (
-        <Link href={next} className="text-sm text-ink hover:underline">
+        <Link href={next} className="text-ink text-sm hover:underline">
           Next
         </Link>
       ) : (
-        <span className="text-sm text-stone">Next</span>
+        <span className="text-stone text-sm">Next</span>
       )}
     </nav>
   );

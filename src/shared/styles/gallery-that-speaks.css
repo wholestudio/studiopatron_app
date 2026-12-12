@@ -1,0 +1,48 @@
+.sp-gts.sp-section {
+  background: var(--surface);
+
+  padding-block: calc(var(--layout-gap-y) / 2);
+}
+
+.sp-gts-layout {
+  --gts-fit-bottom: var(--space-4);
+  --gts-stack-gap: var(--space-8);
+  --gts-section-pad-top: calc(var(--layout-gap-y) / 2);
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--gts-stack-gap);
+  width: 100%;
+  min-height: calc(
+    100vh - var(--site-header-height) - var(--gts-section-pad-top) - var(--gts-fit-bottom)
+  );
+  min-height: calc(
+    100svh - var(--site-header-height) - var(--gts-section-pad-top) - var(--gts-fit-bottom)
+  );
+}
+
+.sp-gts-chrome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.sp-gts-stage {
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-x: clip;
+}
+
+.sp-gts-grid.sp-interactive-grid {
+  width: 100%;
+  margin-inline: 0;
+  grid-template-columns: repeat(var(--ig-columns), minmax(0, 1fr));
+  grid-auto-rows: 22.4375rem;
+}

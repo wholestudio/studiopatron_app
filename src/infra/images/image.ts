@@ -1,4 +1,4 @@
-import type { MediaImage } from "@/shared/types/media";
+import type { MediaImage } from '@/shared/types/media';
 
 export type RemoteImageSource = {
   src: string;
@@ -19,5 +19,5 @@ export function toRemoteImage(image: MediaImage): RemoteImageSource {
 }
 
 export function isRemoteImageSrc(src: string): boolean {
-  return src.startsWith("http://") || src.startsWith("https://");
+  return src.startsWith('http://') || src.startsWith('https://');
 }

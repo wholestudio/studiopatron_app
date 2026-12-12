@@ -1,6 +1,6 @@
-import { z } from "zod";
+import { z } from 'zod';
 
-import { emailSchema, optionalString, requiredString } from "@/infra/validation/common";
+import { emailSchema, optionalString, requiredString } from '@/infra/validation/common';
 
 export const quoteSchema = z.object({
   name: requiredString,

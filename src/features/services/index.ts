@@ -1,2 +1,2 @@
-export { getServiceBySlug, getServices } from "./api";
-export { serviceQueryOptions, servicesQueryOptions } from "./queries";
+export { getServiceBySlug, getServices } from './api';
+export { serviceQueryOptions, servicesQueryOptions } from './queries';

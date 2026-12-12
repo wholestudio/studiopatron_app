@@ -1,6 +1,6 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from 'next/server';
 
-import { getLoginRedirect, getSessionCookieName, isProtectedPath } from "@/infra/auth";
+import { getLoginRedirect, getSessionCookieName, isProtectedPath } from '@/infra/auth';
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -14,9 +14,9 @@ export function proxy(request: NextRequest) {
   if (!session) {
     const url = request.nextUrl.clone();
     const loginPath = getLoginRedirect(pathname, search);
-    const [path, query] = loginPath.split("?");
-    url.pathname = path ?? "/login";
-    url.search = query ? `?${query}` : "";
+    const [path, query] = loginPath.split('?');
+    url.pathname = path ?? '/login';
+    url.search = query ? `?${query}` : '';
     return NextResponse.redirect(url);
   }
 
@@ -24,5 +24,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account", "/account/:path*"],
+  matcher: ['/account', '/account/:path*'],
 };

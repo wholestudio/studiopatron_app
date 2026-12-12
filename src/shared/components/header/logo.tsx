@@ -1,19 +1,19 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 
-import { siteConfig } from "@/infra/config/site";
-import { routes } from "@/shared/constants/routes";
+import { siteConfig } from '@/infra/config/site';
+import { routes } from '@/shared/constants/routes';
 
 export function Logo() {
   return (
-    <Link href={routes.home} aria-label={`${siteConfig.name} home`} className="shrink-0">
+    <Link href={routes.home} aria-label={`${siteConfig.name} home`} className="min-w-0 shrink">
       <Image
-        src="/images/studio-patron-logo.png"
+        src="/images/Logo.png"
         alt={`${siteConfig.name} LLP — Home Interior Design Studio`}
         width={215}
         height={35}
         priority
-        // className="h-auto w-[clamp(9rem,25vw,17rem)]"
+        className="desktop:max-h-none desktop:max-w-[min(100%,13.4375rem)] h-auto max-h-6 w-auto max-w-[min(100%,9rem)]"
       />
     </Link>
   );

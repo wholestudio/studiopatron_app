@@ -1,5 +1,5 @@
-export { toCanonicalUrl } from "./canonical";
-export { JsonLdScript } from "./json-ld-script";
+export { toCanonicalUrl } from './canonical';
+export { JsonLdScript } from './json-ld-script';
 export {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -8,5 +8,5 @@ export {
   productJsonLd,
   serializeJsonLd,
   websiteJsonLd,
-} from "./json-ld";
-export { createPageMetadata, rootMetadata } from "./metadata";
+} from './json-ld';
+export { createPageMetadata, rootMetadata } from './metadata';

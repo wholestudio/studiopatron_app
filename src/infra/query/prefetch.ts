@@ -1,4 +1,4 @@
-import { dehydrate, type QueryClient } from "@tanstack/react-query";
+import { dehydrate, type QueryClient } from '@tanstack/react-query';
 
 export async function prefetchQuery(
   queryClient: QueryClient,

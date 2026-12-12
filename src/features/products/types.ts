@@ -1,4 +1,4 @@
-import type { Product } from "@/shared/types/commerce";
+import type { Product } from '@/shared/types/commerce';
 
 export type ProductListPageModel = {
   products: Product[];
@@ -6,7 +6,7 @@ export type ProductListPageModel = {
   unavailable: boolean;
 };
 
-export type ProductDetailStatus = "ok" | "not_found" | "unavailable";
+export type ProductDetailStatus = 'ok' | 'not_found' | 'unavailable';
 
 export type ProductDetailPageModel = {
   status: ProductDetailStatus;

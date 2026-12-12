@@ -1,12 +1,12 @@
-import { EmptyState } from "@/shared/components/ui/empty-state";
-import type { MediaImage } from "@/shared/types/media";
+import { EmptyState } from '@/shared/components/ui/empty-state';
+import type { MediaImage } from '@/shared/types/media';
 
 type GalleryProps = {
   items?: MediaImage[];
   label?: string;
 };
 
-export function Gallery({ items = [], label = "Gallery" }: GalleryProps) {
+export function Gallery({ items = [], label = 'Gallery' }: GalleryProps) {
   if (items.length === 0) {
     return (
       <EmptyState
@@ -19,8 +19,7 @@ export function Gallery({ items = [], label = "Gallery" }: GalleryProps) {
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={label}>
       {items.map((item) => (
-        <li key={item.src} className="overflow-hidden rounded-lg bg-linen">
-          {/* next/image is wired when a remote media host is configured. */}
+        <li key={item.src} className="bg-linen overflow-hidden rounded-lg">
           <div className="aspect-[4/3]" role="img" aria-label={item.alt} />
         </li>
       ))}

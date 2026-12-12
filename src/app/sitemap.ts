@@ -1,7 +1,7 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
 
-import { getSiteUrl } from "@/infra/config/env";
-import { routes } from "@/shared/constants/routes";
+import { getSiteUrl } from '@/infra/config/env';
+import { routes } from '@/shared/constants/routes';
 
 const staticPaths = [
   routes.home,
@@ -22,9 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
 
   return staticPaths.map((path) => ({
-    url: `${siteUrl}${path === "/" ? "" : path}`,
+    url: `${siteUrl}${path === '/' ? '' : path}`,
     lastModified: new Date(),
-    changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : 0.7,
+    changeFrequency: path === '/' ? 'weekly' : 'monthly',
+    priority: path === '/' ? 1 : 0.7,
   }));
 }

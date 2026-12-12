@@ -1,7 +1,7 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import { imageQuality } from "@/infra/config/images";
-import type { MediaImage as MediaImageType } from "@/shared/types/media";
+import { imageQuality } from '@/infra/config/images';
+import type { MediaImage as MediaImageType } from '@/shared/types/media';
 
 type MediaImageProps = {
   image: MediaImageType;
@@ -19,7 +19,7 @@ export function MediaImage({ image, sizes, priority = false, className }: MediaI
       height={image.height ?? 1066}
       sizes={sizes}
       quality={priority ? imageQuality.hero : imageQuality.card}
-      placeholder={image.blurDataUrl ? "blur" : "empty"}
+      placeholder={image.blurDataUrl ? 'blur' : 'empty'}
       blurDataURL={image.blurDataUrl}
       priority={priority}
       className={className}

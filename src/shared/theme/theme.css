@@ -1,10 +1,3 @@
-/*
- * Studio Patron theme.
- * Foundation: studio-patron-tokens-studio.json (and public/images copy). Do not invent
- * brand hex; brand-* stay aliases until design finalizes them.
- * Runtime CSS variables are the source the page reads; tokens.ts mirrors them for TS.
- * Values below the foundation block are app/component extensions (header, menus, button).
- */
 :root {
   --surface: #ffffff;
   --surface-alt: #f6f5f3;
@@ -14,6 +7,8 @@
   --line-strong: #8f8b85;
   --text-primary: #0e0e0e;
   --text-secondary: #5a5854;
+
+  --Colors-text-secondary: #7a756f;
   --text-disabled: #aeaba6;
   --text-inverse: #ffffff;
   --text-inverse-secondary: #c4c1bc;
@@ -25,19 +20,19 @@
   --feedback-error: #a3261c;
   --feedback-success: #1f6b43;
   --feedback-warning: #8a5300;
-  /* App extensions — not in Tokens Studio foundation. */
+
   --button-primary: #171a20;
   --primary-300: #6d6d6d;
   --dropdown-muted: #5c5e62;
   --dropdown-divider: #e2e2e280;
   --black-60: #666666;
   --black-40: #999999;
-  /* Theme-invariant ink for text over photos (does not flip in dark theme). */
+
   --on-photo: #0e0e0e;
   color-scheme: light;
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   --surface: #0e0e0e;
   --surface-alt: #161615;
   --surface-sunken: #1f1e1c;
@@ -54,12 +49,11 @@
   --feedback-error: #ff8a7f;
   --feedback-success: #7fd0a3;
   --feedback-warning: #f2b866;
-  /* Keep photo captions dark on imagery in both themes. */
+
   --on-photo: #0e0e0e;
   color-scheme: dark;
 }
 
-/* Existing utility names resolve to the semantic tokens above. */
 :root {
   --paper: var(--surface);
   --paper-elevated: var(--surface-alt);
@@ -86,7 +80,6 @@
 }
 
 :root {
-  /* rem: spacing, type, radii, layout gaps. px: borders, shadows, breakpoints. */
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -102,9 +95,16 @@
   --space-12: 10rem;
   --space-13: 15rem;
 
-  /* Component layout metrics (Figma screens) — not foundation spacing. */
-  --header-padding-y: 0.9375rem;
-  --announcement-bar-height: 2.3125rem;
+  --section-header-stack-gap: var(--space-5);
+  --section-header-to-content: var(--space-8);
+
+  --header-height: 3rem;
+  --header-cta-width: 14.9375rem;
+  --header-cta-height: 2.625rem;
+  --header-padding-y: calc((var(--header-height) - var(--header-cta-height)) / 2);
+  --announcement-bar-height: 1.5rem;
+
+  --site-header-height: calc(var(--announcement-bar-height) + var(--header-height));
   --header-group-gap: 3.75rem;
   --header-logo-to-nav: var(--header-group-gap);
   --header-nav-gap: var(--space-5);
@@ -114,9 +114,9 @@
   --header-nav-item-padding-bottom: var(--header-nav-item-padding);
   --header-nav-design-gap: 0.625rem;
   --header-nav-design-radius: 6.25rem;
-  /* CTA → profile: 100px at desktop, tightens on smaller viewports */
+
   --header-cta-to-profile: clamp(1.5rem, 4vw + 0.75rem, 6.25rem);
-  --header-profile-size: 1.5rem;
+  --header-profile-size: 1rem;
 
   --dropdown-card-width: 14.825012rem;
   --dropdown-card-height: 15.74486rem;
@@ -156,9 +156,9 @@
       var(--dropdown-divider-padding-bottom)
   );
   --dropdown-min-width: calc(
-    var(--dropdown-padding-left) + (var(--dropdown-card-width) * 3) + (var(--dropdown-col-gap) * 2) +
-      var(--dropdown-divider-gap) + var(--dropdown-divider-width) + var(--dropdown-copy-gap) +
-      var(--dropdown-copy-width) + var(--dropdown-copy-right)
+    var(--dropdown-padding-left) + (var(--dropdown-card-width) * 3) +
+      (var(--dropdown-col-gap) * 2) + var(--dropdown-divider-gap) + var(--dropdown-divider-width) +
+      var(--dropdown-copy-gap) + var(--dropdown-copy-width) + var(--dropdown-copy-right)
   );
 }
 
@@ -187,8 +187,8 @@
   --type-heading-2-tracking: -0.015em;
   --type-heading-2-weight: var(--font-weight-regular);
 
-  /* Centered section titles (marketing bands). */
-  --type-section-title-size: 3rem;
+  /* Mobile base; tablet/desktop override below. */
+  --type-section-title-size: clamp(2rem, 7.5vw, 2.25rem);
   --type-section-title-line-height: 1.02;
   --type-section-title-tracking: -0.012em;
   --type-section-title-weight: var(--font-weight-medium);
@@ -269,6 +269,7 @@
     --type-heading-1-line-height: 3.5rem;
     --type-heading-2-size: 2.5rem;
     --type-heading-2-line-height: 2.875rem;
+    --type-section-title-size: 2.5rem;
     --type-heading-3-size: 1.875rem;
     --type-heading-3-line-height: 2.25rem;
     --type-heading-4-size: 1.5rem;
@@ -285,6 +286,9 @@
 
 @media (min-width: 1280px) {
   :root {
+    --header-height: 5.375rem;
+    --announcement-bar-height: 2.3125rem;
+    --header-profile-size: 1.5rem;
     --type-display-xl-size: 7.5rem;
     --type-display-xl-line-height: 7rem;
     --type-display-l-size: 5.5rem;
@@ -293,6 +297,7 @@
     --type-heading-1-line-height: 4.25rem;
     --type-heading-2-size: 3rem;
     --type-heading-2-line-height: 3.375rem;
+    --type-section-title-size: 3rem;
     --type-heading-3-size: 2.25rem;
     --type-heading-3-line-height: 2.625rem;
     --type-heading-4-size: 1.75rem;
@@ -323,27 +328,30 @@
   --container-max: 100rem;
   --container-max-width: var(--container-max);
 
-  /* Shared layout rhythm (Section / Container).
-   * Section applies half on each side (60px), so neighbors total 120px. */
   --layout-gap-y: 7.5rem;
 
-  /* Home Interiors horizontal showcase (Figma). */
   --hi-frame-width: 1728;
   --hi-frame-height: 900;
   --hi-ellipse-width: 1830;
   --hi-ellipse-height: 177;
   --hi-image-width: 732;
   --hi-image-height: 900;
-  --layout-gap-x: 9rem;
+  --layout-gap-x: 7.5rem;
 
-  /* Component metrics. The token set does not define control sizes. */
   --control-height-sm: 2.25rem;
   --control-height: 2.75rem;
   --control-height-lg: 3rem;
+  --control-height-xl: 5rem;
   --textarea-min-height: 8rem;
-  --button-height: 2.375rem;
+  --button-height: 2.75rem;
   --button-gap: 0.625rem;
   --button-label-height: 0.875rem;
+
+  --radio-size: 1.25rem;
+  --radio-dot-size: 0.625rem;
+
+  --toggle-width: 28.0625rem;
+  --toggle-height: 3rem;
 }
 
 :root {
@@ -352,19 +360,20 @@
   --radius-s: 0.25rem;
   --radius-m: 0.5rem;
   --radius-full: 999px;
-  /* App extension — primary button corner from Figma button frame. */
+
   --radius-button: 2.125rem;
-  /* App extension — closing CTA / large media frames (Figma 24px). */
+
+  --radius-toggle: 2.625rem;
+
   --radius-l: 1.5rem;
 
   --border-hairline: 1px;
   --border-focus: 2px;
-  /* App extension — Why Us cards / plus button (Figma 1.25px). */
+
   --border-card: 1.25px;
-  /* App extension — Experience thumbnails (Figma 3px inner). */
+
   --border-thumb: 3px;
 
-  /* App extension — marketing section metrics from Figma. */
   --marketing-card-gap: 1.25rem;
   --marketing-step-copy-gap: 1.75rem;
   --marketing-why-card-width: 26.25rem;
@@ -384,6 +393,25 @@
   --marketing-stepper-pad-x: 3.75rem;
   --marketing-stepper-pad-y: 2.5rem;
   --marketing-stepper-media-gap: 4.375rem;
+
+  --marketing-hww-card-max: 56.25rem;
+  --marketing-hww-card-aspect: 2.9 / 1;
+  --marketing-hww-card-radius: var(--radius-l);
+  --marketing-hww-stack-peek: var(--marketing-hww-card-radius);
+  --marketing-hww-stack-gap: 2rem;
+  --marketing-hww-stack-inset: 0;
+  --marketing-hww-card-pad: clamp(1.25rem, 2.2vw, 1.75rem);
+  --marketing-hww-card-gap: var(--space-6);
+  --marketing-hww-card-scale-step: 0.024;
+  --marketing-hww-image-share: 0.45;
+  --marketing-hww-image-aspect: 1.6 / 1;
+  --marketing-hww-title-size: clamp(1.5rem, 2vw, 2rem);
+  --marketing-hww-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --marketing-hww-card-0: #e4e3dd;
+  --marketing-hww-card-1: #d5d4ce;
+  --marketing-hww-card-2: #c8c7c1;
+  --marketing-hww-card-3: #bab9b3;
   --marketing-thumb-inset-right: 1.3125rem;
   --marketing-thumb-inset-bottom: 2.4375rem;
   --marketing-why-card-pad: 1.75rem;
@@ -401,16 +429,32 @@
   --marketing-stepper-arrow-size: 1.75rem;
   --marketing-testimonial-avatar: 15.0625rem;
   --marketing-testimonial-nav-gap: 1.875rem;
-  --marketing-testimonial-ba-width: 45.75rem;
-  --marketing-testimonial-ba-height: 45rem;
-  --marketing-testimonial-ba-half: 24.125rem;
-  --marketing-testimonial-copy-width: 42.0625rem;
+  --marketing-testimonial-pager-current-size: 3.5rem;
+  --marketing-testimonial-pager-total-size: 1rem;
+  --marketing-testimonial-pager-arrow-size: 2rem;
+
+  --marketing-testimonial-ba-aspect: 45.75 / 45;
+
+  --marketing-testimonial-copy-width: 41.09375rem;
   --marketing-testimonial-quote-width: 30.3125rem;
   --marketing-testimonial-copy-gap: 2rem;
-  --marketing-testimonial-row-gap: 3rem;
-  --marketing-faq-width: 49.9375rem;
-  --marketing-faq-item-height: 5.5rem;
+  --marketing-testimonial-para-gap: var(--space-4);
+  --marketing-testimonial-author-gap: 7.5rem;
+  --marketing-testimonial-row-gap: var(--space-8);
+  --marketing-faq-width: 56.25rem;
+  --marketing-faq-item-height: 4rem;
   --marketing-faq-border: 1.2px;
+  --marketing-faq-open-radius: 3.5625rem;
+  --marketing-faq-panel-pad-x: 4.4375rem;
+  --marketing-faq-panel-pad-bottom: 2.953125rem;
+  --marketing-faq-body-gap: 1.5rem;
+  --marketing-faq-illustration-width: 17.5rem;
+  --marketing-faq-illustration-height: 13.125rem;
+
+  --marketing-brands-width: 61.375rem;
+  --marketing-brands-col-gap: 4.625rem;
+  --marketing-brands-card-height: 4.8125rem;
+  --marketing-brands-logo-height: calc(var(--marketing-brands-card-height) - var(--space-4) * 2);
   --marketing-cta-band-height: 38.75rem;
   --marketing-cta-button-width: 14.9375rem;
   --marketing-cta-button-height: 3rem;
@@ -436,10 +480,11 @@
   --marketing-fly-button-height: 2.625rem;
 
   --shadow-overlay: 0 24px 64px 0 rgba(14, 14, 14, 0.14);
-  /* App extension — brands logo card. */
-  --shadow-brand-card: 0px 1px 12px 4px #e3e2e240;
 
-  /* Names already used by components, pointed at the tokens above. */
+  --shadow-button: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+
+  --shadow-brand-card: 0 1px 12px 4px rgba(227, 226, 226, 0.25);
+
   --radius-sm: var(--radius-s);
   --radius-md: var(--radius-m);
   --radius-lg: var(--radius-m);
@@ -507,8 +552,8 @@
 }
 
 @theme inline {
-  --font-display: var(--font-cormorant), "Cormorant Garamond", serif;
-  --font-sans: var(--font-jost), "Jost", sans-serif;
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', serif;
+  --font-sans: var(--font-jost), 'Jost', sans-serif;
 
   --text-display-xl: var(--type-display-xl-size);
   --text-display-xl--line-height: var(--type-display-xl-line-height);
@@ -769,10 +814,6 @@
   letter-spacing: var(--type-label-field-tracking);
 }
 
-/*
- * Tailwind theme keys use concrete foundation values (not var(--same-name)), so
- * @theme does not create a circular self-reference. Keep these in sync with :root.
- */
 @theme inline {
   --radius-none: 0;
   --radius-xs: 0.125rem;
@@ -785,5 +826,6 @@
   --radius-pill: 62.4375rem;
 
   --shadow-overlay: 0 24px 64px 0 rgba(14, 14, 14, 0.14);
-  --shadow-brand-card: 0px 1px 12px 4px #e3e2e240;
+  --shadow-button: 0 0 4px 0 rgba(0, 0, 0, 0.25);
+  --shadow-brand-card: 0 1px 12px 4px rgba(227, 226, 226, 0.25);
 }

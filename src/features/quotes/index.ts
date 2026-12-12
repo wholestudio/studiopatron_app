@@ -1,1 +1,1 @@
-export { submitQuote } from "./api";
+export { submitQuote } from './api';

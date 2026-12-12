@@ -1,25 +1,25 @@
-import { chromium } from "playwright";
-import { mkdirSync } from "fs";
+import { chromium } from 'playwright';
+import { mkdirSync } from 'fs';
 
 const widths = [360, 768, 1280, 1728, 1920];
-const outDir = "scripts/qa-inspiration-out";
+const outDir = 'scripts/qa-inspiration-out';
 mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch({ headless: true });
 
 for (const width of widths) {
   const page = await browser.newPage({ viewport: { width, height: 1100 } });
-  await page.goto("http://localhost:3000", { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto('http://localhost:3000', { waitUntil: 'networkidle', timeout: 60000 });
   await page.waitForTimeout(800);
 
-  const heading = page.locator("#inspiration-heading");
+  const heading = page.locator('#inspiration-heading');
   await heading.scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);
 
   // Re-settle after scroll (init center + fonts)
   await page.evaluate(() => {
-    const scroller = document.querySelector(".sp-hi-scroller");
-    const slides = [...document.querySelectorAll(".sp-hi-slide")];
+    const scroller = document.querySelector('.sp-hi-scroller');
+    const slides = [...document.querySelectorAll('.sp-hi-slide')];
     const initial = 1;
     const slide = slides[initial];
     if (scroller && slide) {
@@ -29,14 +29,14 @@ for (const width of widths) {
   await page.waitForTimeout(300);
 
   const metrics = await page.evaluate(() => {
-    const header = document.querySelector(".sp-hi-header");
-    const stage = document.querySelector(".sp-hi-stage");
-    const scroller = document.querySelector(".sp-hi-scroller");
-    const curve = document.querySelector(".sp-hi-curve--top");
+    const header = document.querySelector('.sp-hi-header');
+    const stage = document.querySelector('.sp-hi-stage');
+    const scroller = document.querySelector('.sp-hi-scroller');
+    const curve = document.querySelector('.sp-hi-curve--top');
     const active = document.querySelector('.sp-hi-slide[data-active="true"]');
-    const caption = active?.querySelector(".sp-hi-caption");
-    const eyebrow = document.querySelector(".sp-hi-header .type-eyebrow");
-    const slides = [...document.querySelectorAll(".sp-hi-slide")];
+    const caption = active?.querySelector('.sp-hi-caption');
+    const eyebrow = document.querySelector('.sp-hi-header .type-eyebrow');
+    const slides = [...document.querySelectorAll('.sp-hi-slide')];
 
     const hr = header?.getBoundingClientRect();
     const sr = stage?.getBoundingClientRect();
@@ -56,7 +56,9 @@ for (const width of widths) {
       stageTop: sr?.top ?? null,
       headerOverlapsStage: hr && sr ? hr.bottom > sr.top + 1 : null,
       eyebrowText: eyebrow?.textContent?.trim() ?? null,
-      eyebrowVisible: eyebrow ? getComputedStyle(eyebrow).opacity !== "0" && eyebrow.getClientRects().length > 0 : false,
+      eyebrowVisible: eyebrow
+        ? getComputedStyle(eyebrow).opacity !== '0' && eyebrow.getClientRects().length > 0
+        : false,
       captionOpacity: caption ? getComputedStyle(caption).opacity : null,
       captionText: caption?.textContent?.trim() ?? null,
       activeMid,
@@ -69,12 +71,12 @@ for (const width of widths) {
       docClientWidth: document.documentElement.clientWidth,
       scrollLeftStable: scrollLeftBefore === scrollLeftAfter,
       slideCount: slides.length,
-      activeLabel: active?.getAttribute("aria-label") ?? null,
+      activeLabel: active?.getAttribute('aria-label') ?? null,
     };
   });
 
   const shotPath = `${outDir}/inspiration-${width}.png`;
-  const box = await page.locator(".sp-hi").boundingBox();
+  const box = await page.locator('.sp-hi').boundingBox();
   if (box) {
     await page.screenshot({
       path: shotPath,

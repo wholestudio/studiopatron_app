@@ -1,11 +1,11 @@
-import { Breadcrumb } from "@/shared/components/ui/breadcrumb";
-import { Container } from "@/shared/components/ui/container";
-import { EmptyState } from "@/shared/components/ui/empty-state";
-import { FilterBar } from "@/shared/components/ui/filter-bar";
-import { PageHeader } from "@/shared/components/layout/page-header";
-import { JsonLdScript, breadcrumbJsonLd } from "@/infra/seo";
-import type { BreadcrumbItem } from "@/shared/types/seo";
-import type { ReactNode } from "react";
+import { Breadcrumb } from '@/shared/components/ui/breadcrumb';
+import { Container } from '@/shared/components/ui/container';
+import { EmptyState } from '@/shared/components/ui/empty-state';
+import { FilterBar } from '@/shared/components/ui/filter-bar';
+import { PageHeader } from '@/shared/components/layout/page-header';
+import { JsonLdScript, breadcrumbJsonLd } from '@/infra/seo';
+import type { BreadcrumbItem } from '@/shared/types/seo';
+import type { ReactNode } from 'react';
 
 type CatalogPageProps = {
   title: string;

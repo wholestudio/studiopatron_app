@@ -22,14 +22,14 @@ Rules:
 
 ## Where styles live
 
-| Concern | Source |
-| --- | --- |
-| Design foundation (Tokens Studio) | `studio-patron-tokens-studio.json` |
-| Colors, spacing, type, layout, radii, and shadows | `src/shared/theme/theme.css` |
-| TypeScript mirror of those values | `src/shared/theme/tokens.ts` |
-| Reusable UI primitive styles (`sp-*`) | `src/shared/styles/components.css` |
-| Global document defaults and accessibility | `src/app/globals.css` |
-| Page-specific layout and composition | Tailwind classes in the page/component |
+| Concern                                           | Source                                 |
+| ------------------------------------------------- | -------------------------------------- |
+| Design foundation (Tokens Studio)                 | `studio-patron-tokens-studio.json`     |
+| Colors, spacing, type, layout, radii, and shadows | `src/shared/theme/theme.css`           |
+| TypeScript mirror of those values                 | `src/shared/theme/tokens.ts`           |
+| Reusable UI primitive styles (`sp-*`)             | `src/shared/styles/components.css`     |
+| Global document defaults and accessibility        | `src/app/globals.css`                  |
+| Page-specific layout and composition              | Tailwind classes in the page/component |
 
 The root layout imports `globals.css`, which loads the theme and shared component
 styles once for the app. Keep component styles in the shared stylesheet when a
@@ -41,24 +41,24 @@ The usage guide for new developers is the Design tokens section of the root
 
 ## Layout primitives
 
-| Class / component | Role | Foundation rule |
-| --- | --- | --- |
-| `Section` / `.sp-section` | Vertical section padding | Half of `--layout-gap-y` top + bottom (desktop) so neighbors total the full gap |
-| `Container` (layout) / `.sp-page-container` | Full-width + 4/8/12 grid | `--layout-gap-x` from the viewport’s left and right |
-| `Container` (ui) / `.sp-container` | Full-width shell box | Same `--layout-gap-x` from the very left and right |
-| `Panel` / `.sp-panel` | Optional extra inset | Default `0` (does not stack on container) |
+| Class / component                           | Role                     | Foundation rule                                                                 |
+| ------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------- |
+| `Section` / `.sp-section`                   | Vertical section padding | Half of `--layout-gap-y` top + bottom (desktop) so neighbors total the full gap |
+| `Container` (layout) / `.sp-page-container` | Full-width + 4/8/12 grid | `--layout-gap-x` from the viewport’s left and right                             |
+| `Container` (ui) / `.sp-container`          | Full-width shell box     | Same `--layout-gap-x` from the very left and right                              |
+| `Panel` / `.sp-panel`                       | Optional extra inset     | Default `0` (does not stack on container)                                       |
 
 ## CSS units
 
 Choose units by behavior (see `.cursor/rules/css-units.mdc`):
 
-| Unit | Typical use |
-| --- | --- |
-| **rem** | Typography, spacing, padding, gaps, radii, component metrics (`--space-*`, type tokens) |
-| **px** | Borders, focus rings, shadows, breakpoints |
-| **em** | Padding/icons that should scale with the component’s font-size |
-| **% / fr / clamp()** | Fluid widths, grid tracks, constrained fluid type/spacing |
-| **svh / dvh** | Viewport heroes (prefer over raw `vh` on mobile) |
+| Unit                 | Typical use                                                                             |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| **rem**              | Typography, spacing, padding, gaps, radii, component metrics (`--space-*`, type tokens) |
+| **px**               | Borders, focus rings, shadows, breakpoints                                              |
+| **em**               | Padding/icons that should scale with the component’s font-size                          |
+| **% / fr / clamp()** | Fluid widths, grid tracks, constrained fluid type/spacing                               |
+| **svh / dvh**        | Viewport heroes (prefer over raw `vh` on mobile)                                        |
 
 Do not change the root font-size to simplify rem math. Tokens Studio JSON stays
 unitless; `theme.css` applies the unit.

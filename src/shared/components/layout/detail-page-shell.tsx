@@ -1,12 +1,12 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
-import { Gallery } from "@/shared/components/gallery";
-import { PageHeader } from "@/shared/components/layout/page-header";
-import { Breadcrumb } from "@/shared/components/ui/breadcrumb";
-import { Container } from "@/shared/components/ui/container";
-import { EmptyState } from "@/shared/components/ui/empty-state";
-import { JsonLdScript, breadcrumbJsonLd } from "@/infra/seo";
-import type { BreadcrumbItem } from "@/shared/types/seo";
+import { Gallery } from '@/shared/components/gallery';
+import { PageHeader } from '@/shared/components/layout/page-header';
+import { Breadcrumb } from '@/shared/components/ui/breadcrumb';
+import { Container } from '@/shared/components/ui/container';
+import { EmptyState } from '@/shared/components/ui/empty-state';
+import { JsonLdScript, breadcrumbJsonLd } from '@/infra/seo';
+import type { BreadcrumbItem } from '@/shared/types/seo';
 
 type DetailPageShellProps = {
   title: string;

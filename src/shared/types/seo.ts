@@ -12,7 +12,7 @@ export type SeoInput = {
     index?: boolean;
     follow?: boolean;
   };
-  type?: "website" | "article" | "product";
+  type?: 'website' | 'article' | 'product';
 };
 
 export type BreadcrumbItem = {

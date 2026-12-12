@@ -1,7 +1,7 @@
-import { ProductCard } from "@/shared/components/cards";
-import { EmptyState } from "@/shared/components/ui/empty-state";
+import { ProductCard } from '@/shared/components/cards';
+import { EmptyState } from '@/shared/components/ui/empty-state';
 
-import type { ProductListPageModel } from "../types";
+import type { ProductListPageModel } from '../types';
 
 type ProductCatalogProps = {
   model: ProductListPageModel;
@@ -18,9 +18,7 @@ export function ProductCatalog({ model }: ProductCatalogProps) {
   }
 
   if (model.isEmpty) {
-    return (
-      <EmptyState title="Products" description="No products have been published yet." />
-    );
+    return <EmptyState title="Products" description="No products have been published yet." />;
   }
 
   return (
