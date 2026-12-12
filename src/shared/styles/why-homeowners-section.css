@@ -1,0 +1,56 @@
+.sp-why-card {
+  position: relative;
+  width: 100%;
+  height: var(--marketing-why-card-height);
+  overflow: hidden;
+  border-radius: var(--radius-m);
+}
+
+.sp-why-card__plus {
+  position: absolute;
+  z-index: 20;
+  top: var(--marketing-why-plus-inset);
+  right: var(--marketing-why-plus-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--marketing-plus-size);
+  height: var(--marketing-plus-size);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text-primary);
+  transform: rotate(0deg);
+  transition: transform 300ms;
+}
+
+.sp-why-card__plus[data-open='true'] {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-why-card__plus {
+    transition: none;
+  }
+}
+
+.sp-why-card__meta {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--marketing-why-index-gap);
+  padding: var(--marketing-why-card-pad);
+  text-align: left;
+}
+
+.sp-why-card__title {
+  max-width: var(--marketing-why-title-max);
+  font-family: var(--font-display);
+  font-size: var(--marketing-why-title-size);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  letter-spacing: normal;
+  color: var(--color-white, #fff);
+}

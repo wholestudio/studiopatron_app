@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import type { ReactNode } from "react";
-import { useFormContext } from "react-hook-form";
+import type { ReactNode } from 'react';
+import { useFormContext } from 'react-hook-form';
 
-import { Input } from "@/shared/components/ui/input";
-import { Label } from "@/shared/components/ui/label";
-import { Textarea } from "@/shared/components/ui/textarea";
-import { cn } from "@/shared/utils";
+import { Input } from '@/shared/components/ui/input';
+import { Label } from '@/shared/components/ui/label';
+import { Textarea } from '@/shared/components/ui/textarea';
+import { cn } from '@/shared/utils';
 
 type FormFieldProps = {
   name: string;
   label: string;
   type?: string;
-  as?: "input" | "textarea";
+  as?: 'input' | 'textarea';
   autoComplete?: string;
   required?: boolean;
   disabled?: boolean;
@@ -22,8 +22,8 @@ type FormFieldProps = {
 export function FormField({
   name,
   label,
-  type = "text",
-  as = "input",
+  type = 'text',
+  as = 'input',
   autoComplete,
   required,
   disabled,
@@ -36,12 +36,10 @@ export function FormField({
   const error = errors[name];
   const errorId = `${name}-error`;
   const descriptionId = `${name}-description`;
-  const describedBy = [
-    description ? descriptionId : undefined,
-    error ? errorId : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ") || undefined;
+  const describedBy =
+    [description ? descriptionId : undefined, error ? errorId : undefined]
+      .filter(Boolean)
+      .join(' ') || undefined;
 
   return (
     <div className="flex flex-col">
@@ -49,12 +47,12 @@ export function FormField({
         {label}
         {required ? (
           <span aria-hidden="true" className="text-danger">
-            {" "}
+            {' '}
             *
           </span>
         ) : null}
       </Label>
-      {as === "textarea" ? (
+      {as === 'textarea' ? (
         <Textarea
           id={name}
           aria-invalid={Boolean(error)}
@@ -74,12 +72,12 @@ export function FormField({
         />
       )}
       {description ? (
-        <p id={descriptionId} className="mt-1 text-sm text-ink-muted">
+        <p id={descriptionId} className="text-ink-muted mt-1 text-sm">
           {description}
         </p>
       ) : null}
       {error?.message ? (
-        <p id={errorId} role="alert" className={cn("mt-1 text-sm text-danger")}>
+        <p id={errorId} role="alert" className={cn('text-danger mt-1 text-sm')}>
           {String(error.message)}
         </p>
       ) : null}

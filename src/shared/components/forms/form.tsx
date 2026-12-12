@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useForm, FormProvider, type FieldValues, type UseFormProps } from "react-hook-form";
-import type { ReactNode } from "react";
+import { useForm, FormProvider, type FieldValues, type UseFormProps } from 'react-hook-form';
+import type { ReactNode } from 'react';
 
 type FormProps<TFieldValues extends FieldValues> = {
   formOptions?: UseFormProps<TFieldValues>;

@@ -44,10 +44,10 @@ shared/
 Page → Service → Model → Card(model)
 ```
 
-| Card | Location |
-| --- | --- |
-| `DesignIdeaCard`, `ProjectCard`, `ProductCard`, `ServiceCard` | `shared/components/cards/` |
-| Category header / trending rail | `features/<domain>/components/` |
+| Card                                                          | Location                        |
+| ------------------------------------------------------------- | ------------------------------- |
+| `DesignIdeaCard`, `ProjectCard`, `ProductCard`, `ServiceCard` | `shared/components/cards/`      |
+| Category header / trending rail                               | `features/<domain>/components/` |
 
 Cards may use `shared/components/ui/Card`. Domain meaning stays in the named card.
 
@@ -57,12 +57,12 @@ Cards may use `shared/components/ui/Card`. Domain meaning stays in the named car
 
 ## Feature vs shared UI
 
-| Example | Location |
-| --- | --- |
-| `ProductCatalog`, `ProductDetailView` | `features/products/components/` |
-| `DesignIdeaCategoryHeader` | `features/design-ideas/components/` |
-| `Button`, `EmptyState`, `Container` | `shared/components/ui/` |
-| Site header/footer | `shared/components/header|footer/` |
+| Example                               | Location                            |
+| ------------------------------------- | ----------------------------------- |
+| `ProductCatalog`, `ProductDetailView` | `features/products/components/`     |
+| `DesignIdeaCategoryHeader`            | `features/design-ideas/components/` |
+| `Button`, `EmptyState`, `Container`   | `shared/components/ui/`             |
+| Site header/footer                    | `shared/components/header           | footer/` |
 
 ---
 
@@ -70,15 +70,15 @@ Cards may use `shared/components/ui/Card`. Domain meaning stays in the named car
 
 Constrained primitives in `shared/components/layout/`:
 
-| Primitive | Role |
-| --- | --- |
-| `Section` | Vertical rhythm (foundation section padding scale) |
-| `Container` (layout) | Max-width page grid (4/8/12) |
-| `Container` (ui) | Simple max-width shell box for footer/catalog/auth |
-| `Panel` | Extra inset inside a page container |
-| `Grid` / `GridItem` | Optional Tailwind column helpers |
-| `pageLayouts` / `layoutColumns` | Named vocabulary: full, split, three-column, gallery, editorial, … |
-| `CatalogPage`, `DetailPageShell`, `PageHeader` | Existing storefront shells |
+| Primitive                                      | Role                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------ |
+| `Section`                                      | Vertical rhythm (foundation section padding scale)                 |
+| `Container` (layout)                           | Max-width page grid (4/8/12)                                       |
+| `Container` (ui)                               | Simple max-width shell box for footer/catalog/auth                 |
+| `Panel`                                        | Extra inset inside a page container                                |
+| `Grid` / `GridItem`                            | Optional Tailwind column helpers                                   |
+| `pageLayouts` / `layoutColumns`                | Named vocabulary: full, split, three-column, gallery, editorial, … |
+| `CatalogPage`, `DetailPageShell`, `PageHeader` | Existing storefront shells                                         |
 
 **Not** an Indore Bootstrap `PageRow`/`PageCol` port. Spatial only — no permissions, no API, no feature decisions.
 

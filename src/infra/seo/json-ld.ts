@@ -1,6 +1,6 @@
-import { siteConfig } from "@/infra/config/site";
-import { toCanonicalUrl } from "@/infra/seo/canonical";
-import type { BreadcrumbItem } from "@/shared/types/seo";
+import { siteConfig } from '@/infra/config/site';
+import { toCanonicalUrl } from '@/infra/seo/canonical';
+import type { BreadcrumbItem } from '@/shared/types/seo';
 
 type JsonLd = Record<string, unknown>;
 
@@ -10,8 +10,8 @@ export function serializeJsonLd(data: JsonLd | JsonLd[]): string {
 
 export function organizationJsonLd(data: JsonLd = {}): JsonLd {
   return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
     ...data,
@@ -20,8 +20,8 @@ export function organizationJsonLd(data: JsonLd = {}): JsonLd {
 
 export function localBusinessJsonLd(data: JsonLd = {}): JsonLd {
   return {
-    "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    '@context': 'https://schema.org',
+    '@type': 'HomeAndConstructionBusiness',
     name: siteConfig.name,
     url: siteConfig.url,
     ...data,
@@ -30,10 +30,10 @@ export function localBusinessJsonLd(data: JsonLd = {}): JsonLd {
 
 export function breadcrumbJsonLd(items: BreadcrumbItem[]): JsonLd {
   return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
+      '@type': 'ListItem',
       position: index + 1,
       name: item.name,
       item: toCanonicalUrl(item.path),
@@ -43,18 +43,18 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]): JsonLd {
 
 export function productJsonLd(data: JsonLd): JsonLd {
   return {
-    "@context": "https://schema.org",
-    "@type": "Product",
+    '@context': 'https://schema.org',
+    '@type': 'Product',
     ...data,
   };
 }
 
 export function articleJsonLd(data: JsonLd): JsonLd {
   return {
-    "@context": "https://schema.org",
-    "@type": "Article",
+    '@context': 'https://schema.org',
+    '@type': 'Article',
     publisher: {
-      "@type": "Organization",
+      '@type': 'Organization',
       name: siteConfig.name,
       url: siteConfig.url,
     },
@@ -64,8 +64,8 @@ export function articleJsonLd(data: JsonLd): JsonLd {
 
 export function websiteJsonLd(): JsonLd {
   return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
     name: siteConfig.name,
     url: siteConfig.url,
   };

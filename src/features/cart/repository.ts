@@ -1,4 +1,4 @@
-import type { CartSnapshot } from "@/shared/types/commerce";
+import type { CartSnapshot } from '@/shared/types/commerce';
 
 export type CartRepository = {
   get(): Promise<CartSnapshot>;
@@ -11,7 +11,5 @@ export const localCartRepository: CartRepository = {
   async get() {
     return emptyCart;
   },
-  async save() {
-    // Persistence will be connected to local storage or the customer cart API.
-  },
+  async save() {},
 };

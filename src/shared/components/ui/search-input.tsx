@@ -1,5 +1,5 @@
-import { Input } from "@/shared/components/ui/input";
-import { Label } from "@/shared/components/ui/label";
+import { Input } from '@/shared/components/ui/input';
+import { Label } from '@/shared/components/ui/label';
 
 type SearchInputProps = {
   id?: string;
@@ -8,9 +8,9 @@ type SearchInputProps = {
 };
 
 export function SearchInput({
-  id = "site-search",
+  id = 'site-search',
   disabled = true,
-  placeholder = "Search",
+  placeholder = 'Search',
 }: SearchInputProps) {
   return (
     <div className="w-full max-w-xs">

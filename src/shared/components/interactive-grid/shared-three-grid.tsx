@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react';
 import {
   ClampToEdgeWrapping,
   LinearFilter,
@@ -12,10 +12,10 @@ import {
   SRGBColorSpace,
   TextureLoader,
   WebGLRenderer,
-} from "three";
+} from 'three';
 
-import type { InteractiveGridItemData } from "./interactive-grid-item";
-import type { GridPlacement } from "./layout";
+import type { InteractiveGridItemData } from './interactive-grid-item';
+import type { GridPlacement } from './layout';
 
 export type CardViewState = {
   viewWidth: number;
@@ -29,11 +29,6 @@ type SharedThreeGridProps = {
   gridRef: React.RefObject<HTMLElement | null>;
 };
 
-/**
- * One WebGLRenderer for the whole gallery. Each card is a textured plane;
- * orthographic view width (driven by GSAP via `viewsRef`) extends the crop
- * without zooming the texture.
- */
 export function SharedThreeGrid({
   items,
   placements,
@@ -52,7 +47,7 @@ export function SharedThreeGrid({
       canvas: canvasEl,
       alpha: true,
       antialias: true,
-      powerPreference: "high-performance",
+      powerPreference: 'high-performance',
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = SRGBColorSpace;
@@ -67,7 +62,7 @@ export function SharedThreeGrid({
       const geometry = new PlaneGeometry(expandedSpan, 1);
       const material = new MeshBasicMaterial({ transparent: true });
       const mesh = new Mesh(geometry, material);
-      // Plane spans [0, expandedSpan] so home crop is [expandShift, expandShift + 1].
+
       mesh.position.x = expandedSpan / 2;
       scene.add(mesh);
 
@@ -113,7 +108,7 @@ export function SharedThreeGrid({
       renderer.setScissorTest(true);
       renderer.clear();
 
-      const itemNodes = grid.querySelectorAll<HTMLElement>("[data-ig-card]");
+      const itemNodes = grid.querySelectorAll<HTMLElement>('[data-ig-card]');
 
       itemNodes.forEach((node, index) => {
         const card = cards[index];
@@ -128,10 +123,7 @@ export function SharedThreeGrid({
 
         const view = viewsRef.current[index]?.viewWidth ?? 1;
         const shift = card.placement.expandShift;
-        const left =
-          expandedSpan > 1
-            ? (shift * (expandedSpan - view)) / (expandedSpan - 1)
-            : 0;
+        const left = expandedSpan > 1 ? (shift * (expandedSpan - view)) / (expandedSpan - 1) : 0;
 
         card.camera.left = left;
         card.camera.right = left + view;
@@ -166,7 +158,5 @@ export function SharedThreeGrid({
     };
   }, [items, placements, viewsRef, expandedSpan, gridRef]);
 
-  return (
-    <canvas ref={canvasRef} className="sp-interactive-grid__canvas" aria-hidden />
-  );
+  return <canvas ref={canvasRef} className="sp-interactive-grid__canvas" aria-hidden />;
 }

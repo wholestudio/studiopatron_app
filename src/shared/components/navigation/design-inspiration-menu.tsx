@@ -1,7 +1,6 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
 import {
   createContext,
   useCallback,
@@ -10,56 +9,47 @@ import {
   useRef,
   useState,
   type ReactNode,
-} from "react";
-
-import { routes } from "@/shared/constants/routes";
+} from 'react';
 
 const categories = [
   {
-    title: "Modular Kitchen",
-    description: "L-shaped, parallel and island layouts built for everyday cooking.",
-    image: "/images/header-dropdown/Modular_Kitchen.png",
-    href: `${routes.designIdeas}/kitchen-designs`,
+    title: 'Modular Kitchen',
+    description: 'L-shaped, parallel and island layouts built for everyday cooking.',
+    image: '/images/header-dropdown/Modular_Kitchen.png',
   },
   {
-    title: "Wardrobe",
-    description: "Sliding and hinged wardrobes with smart storage inside.",
-    image: "/images/header-dropdown/wardrobe.png",
-    href: `${routes.designIdeas}/wardrobe-designs`,
+    title: 'Wardrobe',
+    description: 'Sliding and hinged wardrobes with smart storage inside.',
+    image: '/images/header-dropdown/wardrobe.png',
   },
   {
-    title: "Living Room",
-    description: "TV units, seating and décor for the room you live in most.",
-    image: "/images/header-dropdown/living_room.png",
-    href: `${routes.designIdeas}/living-room-designs`,
+    title: 'Living Room',
+    description: 'TV units, seating and décor for the room you live in most.',
+    image: '/images/header-dropdown/living_room.png',
   },
   {
-    title: "Master Bedroom",
-    description: "Calm, restful bedrooms with beds, side tables and storage.",
-    image: "/images/header-dropdown/master_bedroom.png",
-    href: `${routes.designIdeas}/bedroom-designs`,
+    title: 'Master Bedroom',
+    description: 'Calm, restful bedrooms with beds, side tables and storage.',
+    image: '/images/header-dropdown/master_bedroom.png',
   },
   {
-    title: "Kids Bedroom",
-    description: "Playful, safe rooms with study corners that grow with them.",
-    image: "/images/header-dropdown/kids_bedroom.png",
-    href: `${routes.designIdeas}/kids-bedroom-designs`,
+    title: 'Kids Bedroom',
+    description: 'Playful, safe rooms with study corners that grow with them.',
+    image: '/images/header-dropdown/kids_bedroom.png',
   },
   {
-    title: "Crockery Units",
-    description: "Display cabinets that keep your dinnerware close and on show.",
+    title: 'Crockery Units',
+    description: 'Display cabinets that keep your dinnerware close and on show.',
     image: null,
-    href: `${routes.designIdeas}/crockery-units`,
   },
 ] as const;
 
 const copy =
-  "Studio Patron is a trusted end-to-end interior solutions company, built around customer trust, thoughtful design, and reliable execution.";
+  'Studio Patron is a trusted end-to-end interior solutions company, built around customer trust, thoughtful design, and reliable execution.';
 
-const menuType =
-  "font-[family-name:var(--font-figtree)] leading-none tracking-normal";
+const menuType = 'font-[family-name:var(--font-figtree)] leading-none tracking-normal';
 
-type HeaderMenuId = "design" | "cities" | "more";
+type HeaderMenuId = 'design' | 'cities' | 'more';
 
 type HeaderMenuContextValue = {
   active: HeaderMenuId | null;
@@ -73,7 +63,7 @@ const HeaderMenuContext = createContext<HeaderMenuContextValue | null>(null);
 function useHeaderMenu() {
   const menu = useContext(HeaderMenuContext);
   if (!menu) {
-    throw new Error("Header menu is rendered outside its provider");
+    throw new Error('Header menu is rendered outside its provider');
   }
   return menu;
 }
@@ -124,7 +114,7 @@ export function DesignInspirationProvider({ children }: { children: ReactNode })
   useEffect(() => {
     if (!active) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
+      if (event.key !== 'Escape') return;
       activeRef.current = null;
       pinnedRef.current = false;
       setActive(null);
@@ -132,17 +122,17 @@ export function DesignInspirationProvider({ children }: { children: ReactNode })
     function onPointerDown(event: PointerEvent) {
       const target = event.target;
       if (!(target instanceof Node)) return;
-      const header = document.querySelector("header");
+      const header = document.querySelector('header');
       if (header?.contains(target)) return;
       activeRef.current = null;
       pinnedRef.current = false;
       setActive(null);
     }
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
     return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
     };
   }, [active]);
 
@@ -154,41 +144,39 @@ export function DesignInspirationProvider({ children }: { children: ReactNode })
 }
 
 export function DesignInspirationTrigger({ className }: { className: string }) {
-  const { active, show, scheduleHide } = useHeaderMenu();
-  const open = active === "design";
+  const { active, show, toggle, scheduleHide } = useHeaderMenu();
+  const open = active === 'design';
 
   return (
-    <Link
-      href={routes.designIdeas}
-      className={className}
+    <button
+      type="button"
+      className={`${className} cursor-pointer`}
       aria-expanded={open}
       aria-haspopup="true"
-      onMouseEnter={() => show("design")}
+      onMouseEnter={() => show('design')}
       onMouseLeave={scheduleHide}
-      onFocus={() => show("design")}
+      onFocus={() => show('design')}
       onBlur={scheduleHide}
+      onClick={() => toggle('design')}
     >
       Design Inspiration
-    </Link>
+    </button>
   );
 }
 
 export function DesignInspirationPanel() {
   const { active, show, scheduleHide } = useHeaderMenu();
 
-  if (active !== "design") return null;
+  if (active !== 'design') return null;
 
   return (
     <div
-      className="absolute top-full left-0 z-50 hidden w-full desktop:block"
-      onMouseEnter={() => show("design")}
+      className="desktop:block absolute top-full left-0 z-50 hidden w-full"
+      onMouseEnter={() => show('design')}
       onMouseLeave={scheduleHide}
     >
-      <div
-        className="absolute inset-x-0 bottom-full h-2"
-        aria-hidden="true"
-      />
-      <div className="overflow-x-auto bg-surface">
+      <div className="absolute inset-x-0 bottom-full h-2" aria-hidden="true" />
+      <div className="bg-surface overflow-x-auto">
         <div className="flex h-[var(--dropdown-panel-height)] w-full min-w-[var(--dropdown-min-width)]">
           <div className="pt-[var(--dropdown-padding-top)] pr-0 pb-[var(--dropdown-padding-bottom)] pl-[var(--dropdown-padding-left)]">
             <ul className="grid grid-cols-3 gap-x-[var(--dropdown-col-gap)] gap-y-[var(--dropdown-row-gap)]">
@@ -210,30 +198,28 @@ export function DesignInspirationPanel() {
                   </div>
                   <div className="relative h-[var(--dropdown-content-height)] w-full">
                     <p
-                      className={`${menuType} flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold text-button-primary`}
+                      className={`${menuType} text-button-primary flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold`}
                     >
                       {category.title}
                     </p>
                     <p
-                      className={`${menuType} mt-[var(--dropdown-content-gap)] text-center text-[13px] font-normal text-dropdown-muted`}
+                      className={`${menuType} text-dropdown-muted mt-[var(--dropdown-content-gap)] text-center text-[13px] font-normal`}
                     >
                       {category.description}
                     </p>
-                    <div
-                      className="absolute top-[var(--dropdown-explore-top)] left-[var(--dropdown-explore-left)] flex h-[var(--dropdown-footer-height)] w-[var(--dropdown-footer-width)] items-center justify-between"
-                    >
-                      <Link
-                        href={category.href}
-                        className={`${menuType} text-[13px] font-normal text-button-primary underline`}
+                    <div className="absolute top-[var(--dropdown-explore-top)] left-[var(--dropdown-explore-left)] flex h-[var(--dropdown-footer-height)] w-[var(--dropdown-footer-width)] items-center justify-between">
+                      <button
+                        type="button"
+                        className={`${menuType} text-button-primary cursor-pointer text-[13px] font-normal underline`}
                       >
                         Explore
-                      </Link>
-                      <Link
-                        href={routes.quote}
-                        className={`${menuType} text-[13px] font-normal whitespace-nowrap text-button-primary underline`}
+                      </button>
+                      <button
+                        type="button"
+                        className={`${menuType} text-button-primary cursor-pointer text-[13px] font-normal whitespace-nowrap underline`}
                       >
                         Get Estimate
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 </li>
@@ -243,14 +229,14 @@ export function DesignInspirationPanel() {
           <div className="w-[var(--dropdown-divider-gap)] shrink-0" />
           <div className="relative w-[var(--dropdown-divider-width)] shrink-0">
             <div
-              className="absolute top-[var(--dropdown-divider-padding-top)] h-[var(--dropdown-divider-height)] w-[var(--dropdown-divider-width)] rounded-[var(--dropdown-divider-radius)] bg-dropdown-divider"
+              className="bg-dropdown-divider absolute top-[var(--dropdown-divider-padding-top)] h-[var(--dropdown-divider-height)] w-[var(--dropdown-divider-width)] rounded-[var(--dropdown-divider-radius)]"
               aria-hidden="true"
             />
           </div>
           <div className="w-[var(--dropdown-copy-gap)] shrink-0" />
           <div className="relative w-[var(--dropdown-copy-width)] shrink-0">
             <p
-              className={`${menuType} absolute top-[var(--dropdown-copy-padding-top)] w-[var(--dropdown-copy-width)] text-[18px] font-semibold text-button-primary`}
+              className={`${menuType} text-button-primary absolute top-[var(--dropdown-copy-padding-top)] w-[var(--dropdown-copy-width)] text-[18px] font-semibold`}
             >
               {copy}
             </p>
@@ -264,20 +250,20 @@ export function DesignInspirationPanel() {
 
 const cities = [
   {
-    title: "Hyderabad",
-    description: "L-shaped, parallel and island layouts built for everyday cooking.",
-    image: "/images/header-dropdown/Hyderabad.png",
+    title: 'Hyderabad',
+    description: 'L-shaped, parallel and island layouts built for everyday cooking.',
+    image: '/images/header-dropdown/Hyderabad.png',
   },
   {
-    title: "Vizag",
-    description: "L-shaped, parallel and island layouts built for everyday cooking.",
-    image: "/images/header-dropdown/Vizag.png",
+    title: 'Vizag',
+    description: 'L-shaped, parallel and island layouts built for everyday cooking.',
+    image: '/images/header-dropdown/Vizag.png',
   },
 ] as const;
 
 export function CitiesTrigger({ className }: { className: string }) {
   const { active, show, toggle, scheduleHide } = useHeaderMenu();
-  const open = active === "cities";
+  const open = active === 'cities';
 
   return (
     <button
@@ -285,11 +271,11 @@ export function CitiesTrigger({ className }: { className: string }) {
       className={`${className} cursor-pointer`}
       aria-expanded={open}
       aria-haspopup="true"
-      onMouseEnter={() => show("cities")}
+      onMouseEnter={() => show('cities')}
       onMouseLeave={scheduleHide}
-      onFocus={() => show("cities")}
+      onFocus={() => show('cities')}
       onBlur={scheduleHide}
-      onClick={() => toggle("cities")}
+      onClick={() => toggle('cities')}
     >
       Cities
     </button>
@@ -299,19 +285,16 @@ export function CitiesTrigger({ className }: { className: string }) {
 export function CitiesPanel() {
   const { active, show, scheduleHide } = useHeaderMenu();
 
-  if (active !== "cities") return null;
+  if (active !== 'cities') return null;
 
   return (
     <div
-      className="absolute top-full left-0 z-50 hidden w-full desktop:block"
-      onMouseEnter={() => show("cities")}
+      className="desktop:block absolute top-full left-0 z-50 hidden w-full"
+      onMouseEnter={() => show('cities')}
       onMouseLeave={scheduleHide}
     >
-      <div
-        className="absolute inset-x-0 bottom-full h-2"
-        aria-hidden="true"
-      />
-      <div className="overflow-x-auto bg-surface">
+      <div className="absolute inset-x-0 bottom-full h-2" aria-hidden="true" />
+      <div className="bg-surface overflow-x-auto">
         <div className="flex w-max min-w-full">
           <div className="pt-[var(--cities-padding-top)] pr-0 pb-[var(--cities-padding-bottom)] pl-[var(--cities-padding-left)]">
             <ul className="flex gap-x-[var(--cities-card-gap)]">
@@ -321,22 +304,16 @@ export function CitiesPanel() {
                   className="flex w-[var(--dropdown-card-width)] flex-col gap-[var(--dropdown-card-gap)]"
                 >
                   <div className="relative h-[var(--dropdown-image-height)] overflow-hidden rounded-[20px]">
-                    <Image
-                      src={city.image}
-                      alt=""
-                      fill
-                      sizes="237px"
-                      className="object-cover"
-                    />
+                    <Image src={city.image} alt="" fill sizes="237px" className="object-cover" />
                   </div>
                   <div className="flex flex-col gap-[var(--dropdown-content-gap)]">
                     <p
-                      className={`${menuType} flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold text-button-primary`}
+                      className={`${menuType} text-button-primary flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold`}
                     >
                       {city.title}
                     </p>
                     <p
-                      className={`${menuType} text-center text-[13px] font-normal text-dropdown-muted`}
+                      className={`${menuType} text-dropdown-muted text-center text-[13px] font-normal`}
                     >
                       {city.description}
                     </p>
@@ -348,14 +325,14 @@ export function CitiesPanel() {
           <div className="w-[var(--cities-divider-gap)] shrink-0" />
           <div className="flex w-[var(--dropdown-divider-width)] shrink-0 pt-[var(--cities-padding-top)] pb-[var(--cities-padding-bottom)]">
             <div
-              className="h-full w-full rounded-[var(--dropdown-divider-radius)] bg-dropdown-divider"
+              className="bg-dropdown-divider h-full w-full rounded-[var(--dropdown-divider-radius)]"
               aria-hidden="true"
             />
           </div>
           <div className="w-[var(--cities-copy-gap)] shrink-0" />
           <div className="flex w-[var(--dropdown-copy-width)] shrink-0 items-center">
             <p
-              className={`${menuType} w-[var(--dropdown-copy-width)] text-[18px] font-semibold text-button-primary`}
+              className={`${menuType} text-button-primary w-[var(--dropdown-copy-width)] text-[18px] font-semibold`}
             >
               {copy}
             </p>
@@ -367,31 +344,22 @@ export function CitiesPanel() {
   );
 }
 
-const moreLinks = [
-  { label: "Refer a Friend", href: routes.refer },
-  { label: "Career", href: routes.career },
-  { label: "About Us", href: routes.about },
-  { label: "Contact Us", href: routes.contact },
-] as const;
+const moreItems = ['Refer a Friend', 'Career', 'About Us', 'Contact Us'] as const;
 
 export function MoreTrigger({ className }: { className: string }) {
   const { active, show, toggle, scheduleHide } = useHeaderMenu();
-  const open = active === "more";
+  const open = active === 'more';
 
   return (
-    <div
-      className={`relative ${className}`}
-      onMouseEnter={() => show("more")}
-      onMouseLeave={scheduleHide}
-    >
+    <div className="relative" onMouseEnter={() => show('more')} onMouseLeave={scheduleHide}>
       <button
         type="button"
-        className="inline-flex h-full w-full cursor-pointer items-center justify-center gap-[var(--space-1)]"
+        className={`${className} cursor-pointer`}
         aria-expanded={open}
         aria-haspopup="true"
-        onFocus={() => show("more")}
+        onFocus={() => show('more')}
         onBlur={scheduleHide}
-        onClick={() => toggle("more")}
+        onClick={() => toggle('more')}
       >
         More
       </button>
@@ -399,16 +367,16 @@ export function MoreTrigger({ className }: { className: string }) {
         <div className="absolute top-full left-0 z-50 pt-2">
           <nav
             aria-label="More"
-            className="flex min-w-[168px] flex-col gap-4 rounded-[16px] bg-surface p-4 shadow-[0_8px_28px_rgba(23,26,32,0.12)]"
+            className="bg-surface flex min-w-[168px] flex-col gap-4 rounded-[16px] p-4 shadow-[0_8px_28px_rgba(23,26,32,0.12)]"
           >
-            {moreLinks.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="whitespace-nowrap font-[family-name:var(--font-figtree)] text-[16px] font-normal leading-none tracking-normal text-button-primary"
+            {moreItems.map((label) => (
+              <button
+                key={label}
+                type="button"
+                className="text-button-primary cursor-pointer text-left font-[family-name:var(--font-figtree)] text-[16px] leading-none font-normal tracking-normal whitespace-nowrap"
               >
-                {item.label}
-              </Link>
+                {label}
+              </button>
             ))}
           </nav>
         </div>

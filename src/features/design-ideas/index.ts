@@ -1,2 +1,2 @@
-export { getDesignIdeaBySlug, getDesignIdeas } from "./api";
-export { designIdeaQueryOptions, designIdeasQueryOptions } from "./queries";
+export { getDesignIdeaBySlug, getDesignIdeas } from './api';
+export { designIdeaQueryOptions, designIdeasQueryOptions } from './queries';

@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 
-import { siteConfig } from "@/infra/config/site";
-import { toCanonicalUrl } from "@/infra/seo/canonical";
-import type { SeoInput } from "@/shared/types/seo";
+import { siteConfig } from '@/infra/config/site';
+import { toCanonicalUrl } from '@/infra/seo/canonical';
+import type { SeoInput } from '@/shared/types/seo';
 
 function withSiteName(title?: string): string {
   if (!title || title === siteConfig.name) {
@@ -29,7 +29,7 @@ export function createPageMetadata(input: SeoInput): Metadata {
       follow: input.robots?.follow ?? true,
     },
     openGraph: {
-      type: input.type === "article" ? "article" : "website",
+      type: input.type === 'article' ? 'article' : 'website',
       locale: siteConfig.locale,
       url: canonical,
       siteName: siteConfig.name,
@@ -47,7 +47,7 @@ export function createPageMetadata(input: SeoInput): Metadata {
         : undefined,
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: image ? 'summary_large_image' : 'summary',
       title,
       description,
       images: image ? [image.url] : undefined,
@@ -64,14 +64,14 @@ export const rootMetadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   openGraph: {
-    type: "website",
+    type: 'website',
     locale: siteConfig.locale,
     siteName: siteConfig.name,
     title: siteConfig.name,
     description: siteConfig.description,
   },
   twitter: {
-    card: "summary",
+    card: 'summary',
     title: siteConfig.name,
     description: siteConfig.description,
   },

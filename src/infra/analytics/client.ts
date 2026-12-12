@@ -1,6 +1,6 @@
-import { analyticsEvents } from "@/infra/analytics/events";
-import { track } from "@/infra/analytics/track";
-import type { AnalyticsProperties } from "@/shared/types/analytics";
+import { analyticsEvents } from '@/infra/analytics/events';
+import { track } from '@/infra/analytics/track';
+import type { AnalyticsProperties } from '@/shared/types/analytics';
 
 export const analytics = {
   pageView: (properties?: AnalyticsProperties) => track(analyticsEvents.pageView, properties),
@@ -9,7 +9,8 @@ export const analytics = {
   designIdeaView: (properties?: AnalyticsProperties) =>
     track(analyticsEvents.designIdeaView, properties),
   serviceView: (properties?: AnalyticsProperties) => track(analyticsEvents.serviceView, properties),
-  quoteStarted: (properties?: AnalyticsProperties) => track(analyticsEvents.quoteStarted, properties),
+  quoteStarted: (properties?: AnalyticsProperties) =>
+    track(analyticsEvents.quoteStarted, properties),
   quoteSubmitted: (properties?: AnalyticsProperties) =>
     track(analyticsEvents.quoteSubmitted, properties),
   calculatorStarted: (properties?: AnalyticsProperties) =>

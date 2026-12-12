@@ -1,5 +1,5 @@
-import type { MediaImage } from "@/shared/types/media";
-import type { ContentSummary } from "@/shared/types/content";
+import type { MediaImage } from '@/shared/types/media';
+import type { ContentSummary } from '@/shared/types/content';
 
 export type Product = ContentSummary & {
   sku?: string;

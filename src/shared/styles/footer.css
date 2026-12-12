@@ -1,0 +1,7 @@
+.sp-footer-band__section.sp-section {
+  padding-block: 0;
+}
+
+.sp-footer-seo.sp-section {
+  background: var(--surface-inverse);
+}

@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useCallback, useState } from "react";
+import { useCallback, useState } from 'react';
 
 export function useDisclosure(initialOpen = false) {
   const [isOpen, setIsOpen] = useState(initialOpen);

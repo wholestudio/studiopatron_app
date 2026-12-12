@@ -1,1 +1,1 @@
-export { startCheckout } from "./api";
+export { startCheckout } from './api';

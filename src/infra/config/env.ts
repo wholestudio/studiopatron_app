@@ -1,11 +1,12 @@
-import { z } from "zod";
+import { z } from 'zod';
 
-const emptyToUndefined = (value: unknown) => (value === "" || value === undefined ? undefined : value);
+const emptyToUndefined = (value: unknown) =>
+  value === '' || value === undefined ? undefined : value;
 
 const optionalUrl = z.preprocess(emptyToUndefined, z.string().url().optional());
 const optionalHost = z.preprocess(emptyToUndefined, z.string().min(1).optional());
 const siteUrl = z.preprocess(
-  (value) => (value === "" || value === undefined ? "http://localhost:3000" : value),
+  (value) => (value === '' || value === undefined ? 'http://localhost:3000' : value),
   z.string().url(),
 );
 
@@ -13,7 +14,7 @@ export const envSchema = z.object({
   NEXT_PUBLIC_API_URL: optionalUrl,
   NEXT_PUBLIC_SITE_URL: siteUrl,
   NEXT_PUBLIC_MEDIA_HOST: optionalHost,
-  NEXT_PUBLIC_APP_ENV: z.enum(["development", "preview", "production"]).default("development"),
+  NEXT_PUBLIC_APP_ENV: z.enum(['development', 'preview', 'production']).default('development'),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
@@ -51,7 +52,7 @@ export function getApiUrl(): string | undefined {
 }
 
 export function getSiteUrl(): string {
-  return getEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  return getEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, '');
 }
 
 export function getMediaHost(): string | undefined {
@@ -59,5 +60,5 @@ export function getMediaHost(): string | undefined {
 }
 
 export function isProduction(): boolean {
-  return getEnv().NEXT_PUBLIC_APP_ENV === "production";
+  return getEnv().NEXT_PUBLIC_APP_ENV === 'production';
 }

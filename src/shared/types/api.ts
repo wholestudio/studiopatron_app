@@ -19,7 +19,7 @@ export type ListQuery = {
 };
 
 export type ApiRequestOptions = {
-  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   body?: unknown;
   headers?: HeadersInit;
   query?: Record<string, string | number | boolean | undefined>;

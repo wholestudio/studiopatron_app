@@ -1,50 +1,69 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
+'use client';
+
+import { useState, type ReactNode } from 'react';
 
 import {
   CitiesTrigger,
   DesignInspirationTrigger,
   MoreTrigger,
-} from "@/shared/components/navigation/design-inspiration-menu";
-import { routes } from "@/shared/constants/routes";
+} from '@/shared/components/navigation/design-inspiration-menu';
+
+type NavId = 'design' | 'cities' | 'projects' | 'more' | 'how' | 'offerings' | 'calculator';
 
 const itemClass =
-  "relative box-border inline-flex items-center justify-center gap-[var(--header-nav-design-gap)] whitespace-nowrap p-[var(--header-nav-item-padding)] font-[family-name:var(--font-figtree)] text-[length:var(--type-nav-size)] font-normal leading-none tracking-normal text-text-primary after:pointer-events-none after:absolute after:right-[var(--header-nav-item-padding)] after:bottom-0 after:left-[var(--header-nav-item-padding)] after:h-0.5 after:origin-left after:scale-x-0 after:bg-text-primary after:transition-transform after:duration-500 after:ease-out hover:after:scale-x-100";
+  'box-border inline-flex items-center justify-center gap-[var(--header-nav-design-gap)] whitespace-nowrap rounded-[var(--header-nav-design-radius)] p-[var(--header-nav-item-padding)] font-[family-name:var(--font-figtree)] text-[length:var(--type-nav-size)] font-normal leading-none tracking-normal text-text-primary transition-colors duration-150 ease-out';
 
-function NavItem({ children }: { children: ReactNode }) {
-  return <li className="shrink-0">{children}</li>;
+function NavItem({ id, children }: { id: NavId; children: ReactNode }) {
+  return (
+    <li className="shrink-0" data-nav-id={id}>
+      {children}
+    </li>
+  );
 }
 
 export function DesktopNav() {
+  const [selected, setSelected] = useState<NavId | null>(null);
+
+  const classFor = (id: NavId) => (selected === id ? `${itemClass} bg-surface-sunken` : itemClass);
+
   return (
     <nav aria-label="Primary">
-      <ul className="m-0 flex list-none items-center gap-[var(--header-nav-gap)] p-0">
-        <NavItem>
-          <DesignInspirationTrigger className={itemClass} />
+      <ul
+        className="m-0 flex list-none items-center gap-[var(--header-nav-gap)] p-0"
+        onClick={(event) => {
+          const target = (event.target as HTMLElement).closest<HTMLElement>('[data-nav-id]');
+          const id = target?.dataset.navId as NavId | undefined;
+          if (id) setSelected(id);
+        }}
+      >
+        <NavItem id="design">
+          <DesignInspirationTrigger className={classFor('design')} />
         </NavItem>
-        <NavItem>
-          <CitiesTrigger className={itemClass} />
+        <NavItem id="cities">
+          <CitiesTrigger className={classFor('cities')} />
         </NavItem>
-        <NavItem>
-          <Link href={routes.projects} className={itemClass}>
+        <NavItem id="projects">
+          <button type="button" className={classFor('projects')}>
             Projects
-          </Link>
+          </button>
         </NavItem>
-        <NavItem>
-          <MoreTrigger className={itemClass} />
+        <NavItem id="how">
+          <button type="button" className={classFor('how')}>
+            How it Works
+          </button>
         </NavItem>
-        <NavItem>
-          <span className={itemClass}>How it Works</span>
-        </NavItem>
-        <NavItem>
-          <Link href={routes.services} className={itemClass}>
+        <NavItem id="offerings">
+          <button type="button" className={classFor('offerings')}>
             Offerings
-          </Link>
+          </button>
         </NavItem>
-        <NavItem>
-          <Link href={routes.calculator} className={itemClass}>
+        <NavItem id="calculator">
+          <button type="button" className={classFor('calculator')}>
             Price Calculator
-          </Link>
+          </button>
+        </NavItem>
+        <NavItem id="more">
+          <MoreTrigger className={classFor('more')} />
         </NavItem>
       </ul>
     </nav>

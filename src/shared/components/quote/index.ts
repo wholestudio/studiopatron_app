@@ -1,1 +1,1 @@
-export { QuoteShell } from "./quote-shell";
+export { QuoteShell } from './quote-shell';

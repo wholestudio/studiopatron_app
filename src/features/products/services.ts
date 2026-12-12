@@ -1,8 +1,8 @@
-import { ApiConfigError, isApiError } from "@/infra/api/errors";
-import type { ListQuery } from "@/shared/types/api";
+import { ApiConfigError, isApiError } from '@/infra/api/errors';
+import type { ListQuery } from '@/shared/types/api';
 
-import { getProductBySlug, getProducts } from "./api";
-import type { ProductDetailPageModel, ProductListPageModel } from "./types";
+import { getProductBySlug, getProducts } from './api';
+import type { ProductDetailPageModel, ProductListPageModel } from './types';
 
 export async function getProductListPage(query?: ListQuery): Promise<ProductListPageModel> {
   try {
@@ -32,20 +32,20 @@ export async function getProductDetailPage(slug: string): Promise<ProductDetailP
     const product = await getProductBySlug(slug);
 
     return {
-      status: "ok",
+      status: 'ok',
       product,
     };
   } catch (error) {
     if (error instanceof ApiConfigError) {
-      return { status: "unavailable", product: null };
+      return { status: 'unavailable', product: null };
     }
 
     if (isApiError(error) && error.status === 404) {
-      return { status: "not_found", product: null };
+      return { status: 'not_found', product: null };
     }
 
     if (isApiError(error)) {
-      return { status: "unavailable", product: null };
+      return { status: 'unavailable', product: null };
     }
 
     throw error;

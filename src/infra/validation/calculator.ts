@@ -1,6 +1,6 @@
-import { z } from "zod";
+import { z } from 'zod';
 
-import { optionalString } from "@/infra/validation/common";
+import { optionalString } from '@/infra/validation/common';
 
 export const calculatorSchema = z.object({
   spaceType: optionalString,

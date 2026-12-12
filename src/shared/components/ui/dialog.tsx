@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from 'react';
 
-import { Button } from "@/shared/components/ui/button";
-import { cn } from "@/shared/utils";
+import { Button } from '@/shared/components/ui/button';
+import { cn } from '@/shared/utils';
 
 type DialogProps = {
   title: string;
@@ -27,7 +27,7 @@ export function Dialog({ title, triggerLabel, children, className }: DialogProps
       <dialog
         ref={dialogRef}
         className={cn(
-          "w-[min(32rem,calc(100%-2rem))] rounded-lg border border-ink/10 bg-paper p-6 text-ink shadow-lg backdrop:bg-ink/40",
+          'border-ink/10 bg-paper text-ink backdrop:bg-ink/40 w-[min(32rem,calc(100%-2rem))] rounded-lg border p-6 shadow-lg',
           className,
         )}
         aria-labelledby="dialog-title"

@@ -1,6 +1,6 @@
-import { routes } from "@/shared/constants/routes";
+import { routes } from '@/shared/constants/routes';
 
-export const protectedPathPrefixes = ["/account"] as const;
+export const protectedPathPrefixes = ['/account'] as const;
 
 export function isProtectedPath(pathname: string): boolean {
   return protectedPathPrefixes.some(
@@ -8,7 +8,7 @@ export function isProtectedPath(pathname: string): boolean {
   );
 }
 
-export function getLoginRedirect(pathname: string, search = ""): string {
+export function getLoginRedirect(pathname: string, search = ''): string {
   const next = `${pathname}${search}`;
   const params = new URLSearchParams({ next });
   return `${routes.login}?${params.toString()}`;

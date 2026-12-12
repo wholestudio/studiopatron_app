@@ -1,9 +1,9 @@
-import type { ApiErrorBody } from "@/shared/types/api";
+import type { ApiErrorBody } from '@/shared/types/api';
 
 export class ApiConfigError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "ApiConfigError";
+    this.name = 'ApiConfigError';
   }
 }
 
@@ -14,7 +14,7 @@ export class ApiError extends Error {
 
   constructor(message: string, status: number, body?: ApiErrorBody) {
     super(message);
-    this.name = "ApiError";
+    this.name = 'ApiError';
     this.status = status;
     this.code = body?.code;
     this.details = body?.details;

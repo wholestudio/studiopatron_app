@@ -36,13 +36,13 @@ src/
 
 Repository root holds project tooling only (`package.json`, `next.config.ts`, `.env*`, etc.).
 
-| Area | Question | Owns |
-| --- | --- | --- |
-| `app/` | Where? | Routes, layouts, thin pages, metadata |
-| `infra/` | What operates the app? | HTTP, auth, config, SEO, query, analytics, validation helpers |
-| `features/` | What does the business do? | Design ideas, projects, products, cart, … |
-| `shared/` | What is reusable? | UI, cards, layout vocabulary, theme, constants, types, utils |
-| Root | What configures the project? | Next/tooling/env |
+| Area        | Question                     | Owns                                                          |
+| ----------- | ---------------------------- | ------------------------------------------------------------- |
+| `app/`      | Where?                       | Routes, layouts, thin pages, metadata                         |
+| `infra/`    | What operates the app?       | HTTP, auth, config, SEO, query, analytics, validation helpers |
+| `features/` | What does the business do?   | Design ideas, projects, products, cart, …                     |
+| `shared/`   | What is reusable?            | UI, cards, layout vocabulary, theme, constants, types, utils  |
+| Root        | What configures the project? | Next/tooling/env                                              |
 
 ---
 
@@ -97,11 +97,11 @@ Cross-feature use goes through `@/features/<name>` barrels.
 
 ## Scaling 10 → 50 → 500+ pages
 
-| Scale | What grows | What does not |
-| --- | --- | --- |
-| 10 pages | Thin routes + few features | New top-level areas |
-| 50 pages | Page Registry entries + feature modules | One feature per nav item |
-| 500+ content URLs | CMS taxonomy + `[category]`/`[slug]` routes | 500 feature folders |
+| Scale             | What grows                                  | What does not            |
+| ----------------- | ------------------------------------------- | ------------------------ |
+| 10 pages          | Thin routes + few features                  | New top-level areas      |
+| 50 pages          | Page Registry entries + feature modules     | One feature per nav item |
+| 500+ content URLs | CMS taxonomy + `[category]`/`[slug]` routes | 500 feature folders      |
 
 Content volume scales through **routes + CMS data inside features**, not new architectural layers.
 

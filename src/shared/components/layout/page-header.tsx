@@ -1,4 +1,4 @@
-import { cn } from "@/shared/utils";
+import { cn } from '@/shared/utils';
 
 type PageHeaderProps = {
   title: string;
@@ -8,9 +8,11 @@ type PageHeaderProps = {
 
 export function PageHeader({ title, description, className }: PageHeaderProps) {
   return (
-    <div className={cn("max-w-2xl", className)}>
-      <h1 className="font-display text-4xl tracking-tight text-ink sm:text-5xl">{title}</h1>
-      {description ? <p className="mt-4 text-base leading-7 text-ink-muted">{description}</p> : null}
+    <div className={cn('max-w-2xl', className)}>
+      <h1 className="font-display text-ink text-4xl tracking-tight sm:text-5xl">{title}</h1>
+      {description ? (
+        <p className="text-ink-muted mt-4 text-base leading-7">{description}</p>
+      ) : null}
     </div>
   );
 }

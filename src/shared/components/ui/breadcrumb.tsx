@@ -1,7 +1,7 @@
-import Link from "next/link";
+import Link from 'next/link';
 
-import { cn } from "@/shared/utils";
-import type { BreadcrumbItem } from "@/shared/types/seo";
+import { cn } from '@/shared/utils';
+import type { BreadcrumbItem } from '@/shared/types/seo';
 
 type BreadcrumbProps = {
   items: BreadcrumbItem[];
@@ -10,7 +10,7 @@ type BreadcrumbProps = {
 
 export function Breadcrumb({ items, className }: BreadcrumbProps) {
   return (
-    <nav aria-label="Breadcrumb" className={cn("text-sm text-ink-muted", className)}>
+    <nav aria-label="Breadcrumb" className={cn('text-ink-muted text-sm', className)}>
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

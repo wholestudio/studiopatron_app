@@ -1,0 +1,56 @@
+.sp-brand-logo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--logo-ratio);
+  width: min(100%, calc(var(--marketing-brands-logo-height) * var(--logo-ratio)));
+}
+
+.sp-brand-logo__img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Mobile-only — desktop brands layout stays unchanged. */
+@media (max-width: 767px) {
+  .sp-brands .sp-section-header {
+    margin-bottom: var(--space-6);
+    max-width: none;
+  }
+
+  .sp-brands__body {
+    gap: var(--space-7);
+  }
+
+  .sp-brands__tabs.sp-segmented {
+    max-width: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .sp-brands__tabs.sp-segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sp-brands__tabs .sp-segmented__list {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .sp-brands__tabs .sp-segmented__item {
+    flex: 0 0 auto;
+    min-width: auto;
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    white-space: nowrap;
+  }
+
+  .sp-brands__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-3);
+    row-gap: var(--space-5);
+  }
+}

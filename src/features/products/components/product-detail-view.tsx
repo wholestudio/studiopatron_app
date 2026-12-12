@@ -1,14 +1,14 @@
-import { Gallery } from "@/shared/components/gallery";
-import { EmptyState } from "@/shared/components/ui/empty-state";
+import { Gallery } from '@/shared/components/gallery';
+import { EmptyState } from '@/shared/components/ui/empty-state';
 
-import type { ProductDetailPageModel } from "../types";
+import type { ProductDetailPageModel } from '../types';
 
 type ProductDetailViewProps = {
   model: ProductDetailPageModel;
 };
 
 export function ProductDetailView({ model }: ProductDetailViewProps) {
-  if (model.status === "not_found") {
+  if (model.status === 'not_found') {
     return (
       <EmptyState
         title="Product not found"
@@ -17,7 +17,7 @@ export function ProductDetailView({ model }: ProductDetailViewProps) {
     );
   }
 
-  if (model.status === "unavailable" || !model.product) {
+  if (model.status === 'unavailable' || !model.product) {
     return (
       <EmptyState
         title="Product unavailable"
@@ -32,9 +32,9 @@ export function ProductDetailView({ model }: ProductDetailViewProps) {
   return (
     <div className="space-y-8">
       <Gallery items={images} label={`${product.title} gallery`} />
-      {product.excerpt ? <p className="max-w-2xl text-ink-muted">{product.excerpt}</p> : null}
+      {product.excerpt ? <p className="text-ink-muted max-w-2xl">{product.excerpt}</p> : null}
       {product.priceAmount != null && product.currency ? (
-        <p className="text-lg text-ink">
+        <p className="text-ink text-lg">
           {product.currency} {product.priceAmount.toFixed(2)}
         </p>
       ) : null}

@@ -22,13 +22,13 @@ This repository is the public storefront. It talks to the backend API in `spcms_
 
 **Studio Patron Architecture V1** — handbook:
 
-| Doc | Purpose |
-| --- | --- |
-| [docs/architecture/01-architecture-overview.md](docs/architecture/01-architecture-overview.md) | Five areas: `app` / `infra` / `features` / `shared` / root |
-| [docs/architecture/02-feature-domain-protocol.md](docs/architecture/02-feature-domain-protocol.md) | Feature ownership; category ≠ feature |
-| [docs/architecture/03-application-data-infra-protocol.md](docs/architecture/03-application-data-infra-protocol.md) | Request flow, HTTP, Page Registry, RSC rules |
-| [docs/architecture/04-ui-shared-layout-protocol.md](docs/architecture/04-ui-shared-layout-protocol.md) | Shared UI, cards, layout vocabulary |
-| [Design tokens](#design-tokens) | How to use colors, spacing, and type uniformly |
+| Doc                                                                                                                | Purpose                                                    |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| [docs/architecture/01-architecture-overview.md](docs/architecture/01-architecture-overview.md)                     | Five areas: `app` / `infra` / `features` / `shared` / root |
+| [docs/architecture/02-feature-domain-protocol.md](docs/architecture/02-feature-domain-protocol.md)                 | Feature ownership; category ≠ feature                      |
+| [docs/architecture/03-application-data-infra-protocol.md](docs/architecture/03-application-data-infra-protocol.md) | Request flow, HTTP, Page Registry, RSC rules               |
+| [docs/architecture/04-ui-shared-layout-protocol.md](docs/architecture/04-ui-shared-layout-protocol.md)             | Shared UI, cards, layout vocabulary                        |
+| [Design tokens](#design-tokens)                                                                                    | How to use colors, spacing, and type uniformly             |
 
 Index: [docs/architecture.md](docs/architecture.md)
 
@@ -56,11 +56,11 @@ Product catalog routes live in `(commerce)/products` (not also in `(marketing)`)
 
 Use the shared tokens for every new screen. Do not paste a hex color, a font stack, or a one-off spacing value into a component when a token already covers it.
 
-| File | What it does |
-| --- | --- |
+| File                               | What it does                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------- |
 | `studio-patron-tokens-studio.json` | **Foundation.** Tokens Studio export (also under `public/images/`). Design source of truth. |
-| `src/shared/theme/theme.css` | CSS variables and Tailwind mappings. What the page renders. |
-| `src/shared/theme/tokens.ts` | TypeScript mirror for OG images and tests. |
+| `src/shared/theme/theme.css`       | CSS variables and Tailwind mappings. What the page renders.                                 |
+| `src/shared/theme/tokens.ts`       | TypeScript mirror for OG images and tests.                                                  |
 
 `src/app/globals.css` loads `theme.css` once. Import TypeScript values only from `@/shared/theme`. When a foundation value changes, update the JSON and both theme files together.
 
@@ -70,15 +70,15 @@ Use the shared tokens for every new screen. Do not paste a hex color, a font sta
 
 Prefer the semantic utilities. The name after `bg-`, `text-`, or `border-` is the token name.
 
-| Use | Utility | Meaning |
-| --- | --- | --- |
-| Page background | `bg-surface` | White |
-| Alternate surface | `bg-surface-alt` | Warm gray |
-| Primary text | `text-text-primary` | Near black |
-| Secondary text | `text-text-secondary` | Muted gray |
-| Hairline | `border-line` | Light border |
-| Primary button fill | `bg-button-primary` | `#171A20` |
-| Inverse text | `text-text-inverse` | White on a dark fill |
+| Use                 | Utility               | Meaning              |
+| ------------------- | --------------------- | -------------------- |
+| Page background     | `bg-surface`          | White                |
+| Alternate surface   | `bg-surface-alt`      | Warm gray            |
+| Primary text        | `text-text-primary`   | Near black           |
+| Secondary text      | `text-text-secondary` | Muted gray           |
+| Hairline            | `border-line`         | Light border         |
+| Primary button fill | `bg-button-primary`   | `#171A20`            |
+| Inverse text        | `text-text-inverse`   | White on a dark fill |
 
 Older names such as `bg-paper` and `text-ink` still resolve to these tokens. New code uses the semantic names above.
 
@@ -90,16 +90,16 @@ Dark values live under `[data-theme="dark"]` in `theme.css`. The app does not se
 
 The design scale is `--space-0` through `--space-13`. It matches a 4px step only through 16px.
 
-| Token | Size |
-| --- | --- |
-| `--space-1` | 4px |
-| `--space-2` | 8px |
-| `--space-3` | 12px |
-| `--space-4` | 16px |
-| `--space-5` | 24px |
-| `--space-6` | 32px |
-| `--space-8` | 48px |
-| `--space-9` | 64px |
+| Token        | Size  |
+| ------------ | ----- |
+| `--space-1`  | 4px   |
+| `--space-2`  | 8px   |
+| `--space-3`  | 12px  |
+| `--space-4`  | 16px  |
+| `--space-5`  | 24px  |
+| `--space-6`  | 32px  |
+| `--space-8`  | 48px  |
+| `--space-9`  | 64px  |
 | `--space-12` | 160px |
 | `--space-13` | 240px |
 
@@ -117,10 +117,10 @@ Header, menu, and cities measurements already have names, such as `--header-nav-
 
 ### Type
 
-| Role | Class |
-| --- | --- |
-| Display and headings | `font-display` (Cormorant Garamond) plus `type-display-xl`, `type-heading-1`, `type-heading-2`, `type-heading-3`, `type-heading-4`, `type-quote`, or `type-numeral` |
-| Body copy | `font-sans` (Jost) plus `type-title`, `type-lead`, `type-body`, `type-body-s`, `type-caption`, `type-eyebrow`, `type-label-button`, `type-nav`, or `type-label-field` |
+| Role                 | Class                                                                                                                                                                 |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Display and headings | `font-display` (Cormorant Garamond) plus `type-display-xl`, `type-heading-1`, `type-heading-2`, `type-heading-3`, `type-heading-4`, `type-quote`, or `type-numeral`   |
+| Body copy            | `font-sans` (Jost) plus `type-title`, `type-lead`, `type-body`, `type-body-s`, `type-caption`, `type-eyebrow`, `type-label-button`, `type-nav`, or `type-label-field` |
 
 `text-heading-1` and `text-h1` read the same size token. Prefer the `type-*` class when the style includes family, weight, and letter-spacing together.
 
@@ -130,13 +130,13 @@ Header links are the one place that uses Figtree: `font-[family-name:var(--font-
 
 ### Radius, shadow, and layout
 
-| Need | Class or variable |
-| --- | --- |
-| 8px corner | `rounded-m` |
-| Pill | `rounded-full` |
-| Button corner | `rounded-[var(--radius-button)]` (34px) |
-| Brand card shadow | `shadow-brand-card` |
-| Page container | `sp-container` (`max-width: 1600px`) |
+| Need              | Class or variable                                  |
+| ----------------- | -------------------------------------------------- |
+| 8px corner        | `rounded-m`                                        |
+| Pill              | `rounded-full`                                     |
+| Button corner     | `rounded-[var(--radius-button)]` (34px)            |
+| Brand card shadow | `shadow-brand-card`                                |
+| Page container    | `sp-container` (`max-width: 1600px`)               |
 | Named breakpoints | `tablet:` 768px, `desktop:` 1280px, `wide:` 1600px |
 
 `md:` is still Tailwind’s 768px step, and `lg:` is still 1024px. Use `desktop:` when a measurement is meant for the 1280px layout.
@@ -146,7 +146,7 @@ Shared controls live in `src/shared/styles/components.css` and already consume t
 ### In TypeScript
 
 ```ts
-import { colors, spacing, typography } from "@/shared/theme";
+import { colors, spacing, typography } from '@/shared/theme';
 ```
 
 Use this only outside CSS, such as a generated image or a unit test. A React component should use the utilities.
@@ -172,25 +172,25 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Development server (Turbopack) |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | ESLint |
-| `npm run format` | Prettier |
-| `npm run typecheck` | TypeScript (`tsc --noEmit`) |
-| `npm test` | Vitest unit tests |
-| `npm run test:e2e` | Playwright end-to-end tests |
+| Command             | Purpose                        |
+| ------------------- | ------------------------------ |
+| `npm run dev`       | Development server (Turbopack) |
+| `npm run build`     | Production build               |
+| `npm run start`     | Serve the production build     |
+| `npm run lint`      | ESLint                         |
+| `npm run format`    | Prettier                       |
+| `npm run typecheck` | TypeScript (`tsc --noEmit`)    |
+| `npm test`          | Vitest unit tests              |
+| `npm run test:e2e`  | Playwright end-to-end tests    |
 
 ## Environment variables
 
-| Variable | Purpose |
-| --- | --- |
-| `NEXT_PUBLIC_API_URL` | Backend API origin, no trailing slash |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site origin used for SEO |
+| Variable                 | Purpose                                      |
+| ------------------------ | -------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`    | Backend API origin, no trailing slash        |
+| `NEXT_PUBLIC_SITE_URL`   | Canonical site origin used for SEO           |
 | `NEXT_PUBLIC_MEDIA_HOST` | Optional CMS/media hostname for `next/image` |
-| `NEXT_PUBLIC_APP_ENV` | `development`, `preview`, or `production` |
+| `NEXT_PUBLIC_APP_ENV`    | `development`, `preview`, or `production`    |
 
 ## Testing
 

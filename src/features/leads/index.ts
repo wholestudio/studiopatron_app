@@ -1,1 +1,1 @@
-export { submitLead } from "./api";
+export { submitLead } from './api';

@@ -1,74 +1,101 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useId, useState } from 'react';
 
-import { conversionNavigation, primaryNavigation } from "@/infra/config/navigation";
-import { routes } from "@/shared/constants/routes";
+import { conversionNavigation, primaryNavigation } from '@/infra/config/navigation';
+import { cn } from '@/shared/utils/cn';
 
-const desktopParityLinks = [
-  { href: routes.services, label: "Offerings" },
-  { href: routes.calculator, label: "Price Calculator" },
-  { href: routes.refer, label: "Refer a Friend" },
-  { href: routes.career, label: "Career" },
-] as const;
+const desktopParityLabels = ['Offerings', 'Price Calculator', 'Refer a Friend', 'Career'] as const;
 
 export function MobileNav() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  function toggle() {
+    setOpen((current) => !current);
+  }
 
   function close() {
-    dialogRef.current?.close();
+    setOpen(false);
   }
 
   return (
     <div className="desktop:hidden">
       <button
         type="button"
-        className="rounded-s border border-line px-[var(--space-3)] py-[var(--space-2)] text-body-s text-text-primary"
-        aria-haspopup="dialog"
-        aria-controls="mobile-navigation"
-        onClick={() => dialogRef.current?.showModal()}
+        className="sp-menu-toggle relative z-50"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        onClick={toggle}
       >
-        Menu
+        <span className="sp-menu-toggle__box" aria-hidden="true">
+          <span className="sp-menu-toggle__line" />
+          <span className="sp-menu-toggle__line" />
+          <span className="sp-menu-toggle__line" />
+        </span>
       </button>
-      <dialog
-        ref={dialogRef}
-        id="mobile-navigation"
-        className="h-[min(100%,40rem)] w-[min(24rem,calc(100%-var(--space-6)))] rounded-m border border-line bg-surface p-[var(--space-6)] text-text-primary backdrop:bg-overlay-scrim"
+
+      <div
+        className={cn(
+          'bg-overlay-scrim fixed inset-0 top-[var(--site-header-height)] z-30 transition-opacity duration-[350ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none',
+          open ? 'opacity-100' : 'pointer-events-none opacity-0',
+        )}
+        aria-hidden={!open}
+        onClick={close}
+      />
+
+      <div
+        id={panelId}
+        role="dialog"
+        aria-modal="true"
         aria-label="Mobile navigation"
+        aria-hidden={!open}
+        inert={!open ? true : undefined}
+        className={cn(
+          'border-line bg-surface text-text-primary fixed inset-x-0 top-[var(--site-header-height)] z-30 max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-b p-[var(--space-6)] shadow-[var(--shadow-overlay)] transition-[transform,opacity] duration-[350ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none',
+          open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0',
+        )}
       >
-        <div className="mb-[var(--space-6)] flex items-center justify-between">
-          <p className="font-display text-heading-4">Menu</p>
-          <button
-            type="button"
-            className="text-body-s text-text-secondary hover:text-text-primary"
-            onClick={close}
-          >
-            Close
-          </button>
-        </div>
         <nav>
           <ul className="flex flex-col gap-[var(--space-3)]">
             {primaryNavigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="block py-[var(--space-1)] text-title text-text-primary"
+              <li key={item.label}>
+                <button
+                  type="button"
+                  className="text-title text-text-primary block w-full py-[var(--space-1)] text-left"
                   onClick={close}
                 >
                   {item.label}
-                </Link>
+                </button>
                 {item.children ? (
                   <ul className="mt-[var(--space-2)] ml-[var(--space-4)] flex flex-col gap-[var(--space-2)]">
                     {item.children.map((child) => (
-                      <li key={child.href}>
-                        <Link
-                          href={child.href}
-                          className="block py-[var(--space-1)] text-body-s text-text-secondary"
+                      <li key={child.label}>
+                        <button
+                          type="button"
+                          className="text-body-s text-text-secondary block w-full py-[var(--space-1)] text-left"
                           onClick={close}
                         >
                           {child.label}
-                        </Link>
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -76,50 +103,50 @@ export function MobileNav() {
               </li>
             ))}
           </ul>
-          <ul className="mt-[var(--space-6)] flex flex-col gap-[var(--space-3)] border-t border-line pt-[var(--space-6)]">
-            {desktopParityLinks.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="block py-[var(--space-1)] text-body text-text-primary"
+          <ul className="border-line mt-[var(--space-6)] flex flex-col gap-[var(--space-3)] border-t pt-[var(--space-6)]">
+            {desktopParityLabels.map((label) => (
+              <li key={label}>
+                <button
+                  type="button"
+                  className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
                   onClick={close}
                 >
-                  {item.label}
-                </Link>
+                  {label}
+                </button>
               </li>
             ))}
             {conversionNavigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="block py-[var(--space-1)] text-body text-text-primary"
+              <li key={item.label}>
+                <button
+                  type="button"
+                  className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
                   onClick={close}
                 >
                   {item.label}
-                </Link>
+                </button>
               </li>
             ))}
             <li>
-              <Link
-                href={routes.cart}
-                className="block py-[var(--space-1)] text-body text-text-primary"
+              <button
+                type="button"
+                className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
                 onClick={close}
               >
                 Cart
-              </Link>
+              </button>
             </li>
             <li>
-              <Link
-                href={routes.login}
-                className="block py-[var(--space-1)] text-body text-text-primary"
+              <button
+                type="button"
+                className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
                 onClick={close}
               >
                 Sign in
-              </Link>
+              </button>
             </li>
           </ul>
         </nav>
-      </dialog>
+      </div>
     </div>
   );
 }
