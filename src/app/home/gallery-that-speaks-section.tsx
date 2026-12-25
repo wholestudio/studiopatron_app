@@ -25,10 +25,6 @@ const galleryImages = [
   '/images/Gallery/img-6.png',
   '/images/Gallery/img-7.png',
   '/images/Gallery/img-8.png',
-  '/images/Gallery/img-9.png',
-  '/images/Gallery/img-10.png',
-  '/images/Gallery/image-1.png',
-  '/images/Gallery/image-2.png',
 ] as const;
 
 export function GalleryThatSpeaksSection() {
@@ -64,7 +60,7 @@ export function GalleryThatSpeaksSection() {
                     <Button
                       key={filter}
                       variant="secondary"
-                      size="md"
+                      size="sm"
                       className="sp-gallery-filter"
                       aria-pressed={selected}
                       onClick={() => setActive(filter)}
@@ -76,17 +72,17 @@ export function GalleryThatSpeaksSection() {
               </div>
             </div>
 
-            <div className="sp-gts-stage">
+            <div className="sp-gts-stage tablet:px-[var(--space-9)] w-full px-0">
               <InteractiveGrid
                 className="sp-gts-grid"
                 items={items}
-                columns={6}
-                expandedSpan={3}
+                columns={4}
+                expandedSpan={2}
                 defaultExpandedIndex={0}
                 gap="var(--space-5)"
                 enableHoverExpansion
                 responsive
-                sizes="(min-width: 1280px) 16vw, (min-width: 768px) 30vw, 50vw"
+                sizes="(min-width: 1280px) 25vw, (min-width: 768px) 30vw, 50vw"
               />
             </div>
           </div>

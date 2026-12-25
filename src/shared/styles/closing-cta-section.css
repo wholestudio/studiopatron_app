@@ -41,7 +41,8 @@
 .sp-closing-cta__button {
   display: inline-flex;
   width: var(--marketing-cta-button-width);
-  height: var(--marketing-cta-button-height);
+  height: var(--button-height-xl);
+  min-height: var(--button-height-xl);
   flex-shrink: 0;
   align-items: center;
   justify-content: center;

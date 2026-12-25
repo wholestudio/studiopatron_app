@@ -13,6 +13,17 @@
   user-select: none;
 }
 
+.sp-brands__tabs .sp-segmented__list {
+  min-height: auto;
+}
+
+.sp-brands__tabs .sp-segmented__item {
+  height: var(--button-height-sm);
+  min-height: var(--button-height-sm);
+  padding-inline: var(--space-4);
+  white-space: nowrap;
+}
+
 /* Mobile-only — desktop brands layout stays unchanged. */
 @media (max-width: 767px) {
   .sp-brands .sp-section-header {
@@ -43,9 +54,6 @@
   .sp-brands__tabs .sp-segmented__item {
     flex: 0 0 auto;
     min-width: auto;
-    min-height: 2.75rem;
-    padding-inline: var(--space-4);
-    white-space: nowrap;
   }
 
   .sp-brands__grid {

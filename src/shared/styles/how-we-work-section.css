@@ -1,6 +1,6 @@
 .sp-hww.sp-section {
   background: var(--surface);
-  padding-block: calc(var(--layout-gap-y) / 2);
+  padding-block: var(--section-padding-y);
 }
 
 .sp-hww-intro {

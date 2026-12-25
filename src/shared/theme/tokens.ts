@@ -300,6 +300,10 @@ export const layout = {
   controlHeightLg: '3rem',
   controlHeightXl: '5rem',
   textareaMinHeight: '8rem',
+  buttonHeightSm: '2.25rem',
+  buttonHeightMd: '2.5rem',
+  buttonHeightLg: '2.75rem',
+  buttonHeightXl: '3rem',
   buttonHeight: '2.75rem',
   buttonGap: '0.625rem',
   buttonLabelHeight: '0.875rem',
@@ -324,8 +328,6 @@ export const borders = {
 export const shadows = {
   overlay: '0 24px 64px 0 rgba(14,14,14,0.14)',
   brandCard: '0px 1px 12px 4px #e3e2e240',
-  overlay: "0 24px 64px 0 rgba(14,14,14,0.14)",
-  brandCard: "0px 1px 12px 4px #e3e2e240",
 } as const;
 
 export type RadiusToken = keyof typeof radii;

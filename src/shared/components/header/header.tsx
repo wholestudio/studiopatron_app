@@ -40,7 +40,7 @@ export function Header() {
                 <div className="flex items-center gap-[var(--header-cta-to-profile)]">
                   <Link
                     href={routes.contact}
-                    className="sp-button sp-button--primary sp-header-cta desktop:inline-flex hidden"
+                    className="sp-button sp-button--primary sp-button--lg sp-header-cta desktop:inline-flex hidden"
                   >
                     Book a consultation
                   </Link>
@@ -50,7 +50,7 @@ export function Header() {
                     className="focus-visible:outline-focus-ring inline-flex shrink-0 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <Image
-                      src="/images/profile.png"
+                      src="/images/user.svg"
                       alt=""
                       width={16}
                       height={16}

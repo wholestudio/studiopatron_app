@@ -1,11 +1,11 @@
 .sp-testimonial.sp-section {
   background: var(--surface);
-  padding-block: calc(var(--layout-gap-y) / 2);
+  padding-block: var(--section-padding-y);
 }
 
 .sp-testimonial-layout {
   --testimonial-fit-bottom: var(--space-4);
-  --testimonial-section-pad-top: calc(var(--layout-gap-y) / 2);
+  --testimonial-section-pad-top: var(--section-padding-y);
   --testimonial-ba-max-height: calc(
     100svh - var(--site-header-height) - var(--layout-gap-y) - 5rem
   );
