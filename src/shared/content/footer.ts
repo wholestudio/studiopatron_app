@@ -26,7 +26,7 @@ export type FooterContent = {
     height: number;
   };
   tagline: string;
-  social: { id: string; label: string; href: string }[];
+  social: { id: string; label: string; href: string; icon: string }[];
   columns: FooterColumn[];
   copyright: string;
   background: {
@@ -45,9 +45,24 @@ export const footerContent: FooterContent = {
   },
   tagline: 'HOME INTERIOR DESIGN STUDIO',
   social: [
-    { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/' },
-    { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/' },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      href: 'https://www.facebook.com/',
+      icon: '/images/profiles/profiles.png',
+    },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/',
+      icon: '/images/profiles/LinkedIN.png',
+    },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      href: 'https://www.instagram.com/',
+      icon: '/images/profiles/Instagram.png',
+    },
   ],
   columns: [
     {

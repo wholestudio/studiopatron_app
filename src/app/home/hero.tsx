@@ -20,7 +20,7 @@ const defaultDescription =
 const defaultCtaLabel = 'Book a consultation';
 
 const defaultImage: MediaImage = {
-  src: '/images/hero/hero.png',
+  src: '/images/hero/new-hero.jpg',
   alt: 'Family relaxing together on a sofa in a bright, modern living room and kitchen',
 };
 
@@ -56,7 +56,7 @@ function HeroContent({
           {title}
         </h1>
         <p className="sp-hero-description">{description}</p>
-        <Link href={routes.contact} className="sp-button sp-button--primary sp-button--md">
+        <Link href={routes.contact} className="sp-button sp-button--primary sp-button--lg">
           {ctaLabel}
         </Link>
       </div>

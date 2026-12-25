@@ -1,68 +1,51 @@
-export type CalculatorCategory = {
-  id: string;
-  label: string;
-  description?: string;
-  imageSrc: string;
-  imageAlt: string;
-};
+import type { CalculatorContent } from '@/shared/components/calculator/types';
 
-export type CalculatorContent = {
-  title: string;
-  subtitle: string;
-  estimateTitle: string;
-  categoryPrompt: string;
-  ctaLabel: string;
-  previewBrand: string;
-  previewSheet: string;
-  previewTitle: string;
-  previewCaptionLead: string;
-  previewCaptionEmphasis: string;
-  previewImageSrc: string;
-  previewImageAlt: string;
-  categories: CalculatorCategory[];
-};
+export type { CalculatorContent, CalculatorOption } from '@/shared/components/calculator/types';
 
 export const calculatorContent: CalculatorContent = {
   title: 'Calculator',
-  subtitle: 'Select Your Category',
   estimateTitle: 'Estimate the cost of your interiors',
   categoryPrompt: 'What are we designing?',
   ctaLabel: 'Calculate Estimate',
+  ctaHint: 'Takes about 60 seconds · No signup required',
   previewBrand: 'STUDIO PATRON',
-  previewSheet: 'SHEET 01 - PLAN',
-  previewTitle: '2 BHK',
-  previewCaptionLead: 'Estimate the cost of your ',
-  previewCaptionEmphasis: 'interiors',
-  previewImageSrc: '/images/Calculator/2BHK.jpg',
-  previewImageAlt: '2 BHK floor plan',
-  categories: [
+  previewSheet: 'SHEET 01 — PLAN',
+  options: [
     {
       id: 'full-home',
       label: 'Full Home',
-      description: '1 to 5+ BHK',
-      imageSrc: '/images/Calculator/Full_Home.jpg',
-      imageAlt: '',
+      subtitle: '1 to 5+ BHK',
+      thumb: '/images/Calculator/Full_Home.jpg',
+      hero: '/images/Calculator/Full_Home.jpg',
+      thumbAlt: 'Full home interior preview',
+      heroAlt: 'Full home floor plan sheet',
     },
     {
       id: 'bedroom',
       label: 'Bedroom',
-      description: '4 Sizes',
-      imageSrc: '/images/Calculator/Bedroom.jpg',
-      imageAlt: '',
+      subtitle: '4 Sizes',
+      thumb: '/images/Calculator/Bedroom.jpg',
+      hero: '/images/Calculator/Bedroom.jpg',
+      thumbAlt: 'Bedroom interior preview',
+      heroAlt: 'Bedroom plan sheet',
     },
     {
       id: 'kitchen',
       label: 'Kitchen',
-      description: '4 Layouts',
-      imageSrc: '/images/Calculator/kitchen.jpg',
-      imageAlt: '',
+      subtitle: '4 Layouts',
+      thumb: '/images/Calculator/kitchen.jpg',
+      hero: '/images/Calculator/kitchen.jpg',
+      thumbAlt: 'Kitchen interior preview',
+      heroAlt: 'Kitchen plan sheet',
     },
     {
       id: 'wardrobe',
       label: 'Wardrobe',
-      description: '4 widths',
-      imageSrc: '/images/Calculator/Wardrobe.jpg',
-      imageAlt: '',
+      subtitle: '4 widths',
+      thumb: '/images/Calculator/Wardrobe.jpg',
+      hero: '/images/Calculator/Wardrobe.jpg',
+      thumbAlt: 'Wardrobe interior preview',
+      heroAlt: 'Wardrobe plan sheet',
     },
   ],
 };

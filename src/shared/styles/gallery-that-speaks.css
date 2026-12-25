@@ -1,13 +1,17 @@
 .sp-gts.sp-section {
   background: var(--surface);
 
-  padding-block: calc(var(--layout-gap-y) / 2);
+  padding-block: var(--section-padding-y);
+}
+
+.sp-gts .sp-gts-grid {
+  --ig-motion-duration: 1100ms;
 }
 
 .sp-gts-layout {
   --gts-fit-bottom: var(--space-4);
   --gts-stack-gap: var(--space-8);
-  --gts-section-pad-top: calc(var(--layout-gap-y) / 2);
+  --gts-section-pad-top: var(--section-padding-y);
 
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);

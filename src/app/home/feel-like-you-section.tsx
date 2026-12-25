@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { feelLikeYouContent } from './content/feel-like-you';
 import { Container, Panel, Section } from '@/shared/components/layout';
+import { SmoothCorners } from '@/shared/components/ui';
 import { routes } from '@/shared/constants/routes';
 
 import '@/shared/styles/feel-like-you-section.css';
@@ -17,7 +18,7 @@ export function FeelLikeYouSection({ content = feelLikeYouContent }: FeelLikeYou
       <Container>
         <Panel className="!p-0">
           <div className="sp-fly-layout">
-            <div className="sp-fly-media">
+            <SmoothCorners className="sp-fly-media">
               <div className="sp-fly-image">
                 <Image
                   src={content.image.src}
@@ -41,7 +42,7 @@ export function FeelLikeYouSection({ content = feelLikeYouContent }: FeelLikeYou
                   </Link>
                 </div>
               </div>
-            </div>
+            </SmoothCorners>
           </div>
         </Panel>
       </Container>

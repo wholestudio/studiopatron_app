@@ -1,7 +1,7 @@
 .sp-hi.sp-section {
   background: var(--surface);
 
-  padding-block: calc(var(--layout-gap-y) / 2);
+  padding-block: var(--section-padding-y);
 }
 
 .sp-hi-gallery {
@@ -14,7 +14,7 @@
   --hi-stage-min: clamp(18rem, 48svh, 36rem);
 
   --hi-fit-bottom: var(--space-4);
-  --hi-section-pad-top: calc(var(--layout-gap-y) / 2);
+  --hi-section-pad-top: var(--section-padding-y);
 
   position: relative;
   display: grid;

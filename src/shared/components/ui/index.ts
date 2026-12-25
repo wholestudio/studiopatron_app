@@ -19,4 +19,5 @@ export {
 } from './segmented-control';
 export { SearchInput } from './search-input';
 export { CardSkeleton, Skeleton } from './skeleton';
+export { SmoothCorners, type SmoothCornersProps } from './smooth-corners';
 export { Textarea } from './textarea';

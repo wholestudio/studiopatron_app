@@ -1,12 +1,12 @@
 .sp-fly.sp-section {
   background: var(--surface);
 
-  padding-block: calc(var(--layout-gap-y) / 2);
+  padding-block: var(--section-padding-y);
 }
 
 .sp-fly-layout {
   --fly-fit-bottom: var(--space-4);
-  --fly-section-pad-top: calc(var(--layout-gap-y) / 2);
+  --fly-section-pad-top: var(--section-padding-y);
 
   display: grid;
   grid-template-rows: minmax(0, 1fr);
@@ -92,7 +92,8 @@
   align-items: center;
   justify-content: center;
   width: var(--marketing-cta-button-width);
-  height: var(--marketing-fly-button-height);
+  height: var(--button-height-lg);
+  min-height: var(--button-height-lg);
   max-width: 100%;
   border-radius: var(--radius-full);
   background-color: var(--surface-inverse);

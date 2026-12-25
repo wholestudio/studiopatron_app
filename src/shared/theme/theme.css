@@ -5,10 +5,10 @@
   --surface-inverse: #0e0e0e;
   --line: #e4e1dc;
   --line-strong: #8f8b85;
-  --text-primary: #0e0e0e;
-  --text-secondary: #5a5854;
+  --text-primary: #050505;
+  --text-secondary: #6D6D6D;
 
-  --Colors-text-secondary: #7a756f;
+  --Colors-text-secondary: #6D6D6D;
   --text-disabled: #aeaba6;
   --text-inverse: #ffffff;
   --text-inverse-secondary: #c4c1bc;
@@ -98,11 +98,11 @@
   --section-header-stack-gap: var(--space-5);
   --section-header-to-content: var(--space-8);
 
-  --header-height: 3rem;
+  --header-height: 4.5rem;
   --header-cta-width: 14.9375rem;
-  --header-cta-height: 2.625rem;
+  --header-cta-height: var(--button-height-lg);
   --header-padding-y: calc((var(--header-height) - var(--header-cta-height)) / 2);
-  --announcement-bar-height: 1.5rem;
+  --announcement-bar-height: 2.25rem;
 
   --site-header-height: calc(var(--announcement-bar-height) + var(--header-height));
   --header-group-gap: 3.75rem;
@@ -286,8 +286,7 @@
 
 @media (min-width: 1280px) {
   :root {
-    --header-height: 5.375rem;
-    --announcement-bar-height: 2.3125rem;
+    --header-height: 4.5rem;
     --header-profile-size: 1.5rem;
     --type-display-xl-size: 7.5rem;
     --type-display-xl-line-height: 7rem;
@@ -329,6 +328,7 @@
   --container-max-width: var(--container-max);
 
   --layout-gap-y: 7.5rem;
+  --section-padding-y: 3.75rem;
 
   --hi-frame-width: 1728;
   --hi-frame-height: 900;
@@ -343,7 +343,12 @@
   --control-height-lg: 3rem;
   --control-height-xl: 5rem;
   --textarea-min-height: 8rem;
-  --button-height: 2.75rem;
+
+  --button-height-sm: 2.25rem; /* 36px */
+  --button-height-md: 2.5rem; /* 40px */
+  --button-height-lg: 2.75rem; /* 44px */
+  --button-height-xl: 3rem; /* 48px */
+  --button-height: var(--button-height-lg);
   --button-gap: 0.625rem;
   --button-label-height: 0.875rem;
 
@@ -457,7 +462,7 @@
   --marketing-brands-logo-height: calc(var(--marketing-brands-card-height) - var(--space-4) * 2);
   --marketing-cta-band-height: 38.75rem;
   --marketing-cta-button-width: 14.9375rem;
-  --marketing-cta-button-height: 3rem;
+  --marketing-cta-button-height: var(--button-height-xl);
   --marketing-cta-headline-width: 50.4375rem;
   --marketing-footer-height: 42.75rem;
   --marketing-footer-logo-width: 21.125rem;
@@ -465,7 +470,7 @@
   --marketing-footer-columns-width: 53.75rem;
   --marketing-footer-column-gap: 7.5rem;
   --marketing-footer-pad-top: 6rem;
-  --marketing-footer-copyright-gap: 9.0625rem;
+  --marketing-footer-copyright-gap: 15rem;
   --marketing-seo-width: 92.75rem;
   --marketing-seo-gap: 5rem;
   --marketing-seo-body-size: 1.125rem;
@@ -477,7 +482,7 @@
   --marketing-fly-content-width: 41.3125rem;
   --marketing-fly-content-gap: 2.75rem;
   --marketing-fly-title-size: 4.5rem;
-  --marketing-fly-button-height: 2.625rem;
+  --marketing-fly-button-height: var(--button-height-lg);
 
   --shadow-overlay: 0 24px 64px 0 rgba(14, 14, 14, 0.14);
 
@@ -541,6 +546,14 @@
   --color-gold-500: var(--gold-500);
   --color-bronze-500: var(--bronze-500);
   --color-icon-black: var(--icon-black);
+
+  /* Estimator / editorial calculator palette */
+  --color-ink: #0b0b0b;
+  --color-charcoal: #141312;
+  --color-cream: #f7f3ec;
+  --color-sand: #e5ded3;
+  --color-brass: #b08d57;
+  --color-muted: #6b655c;
 }
 
 @theme inline {
@@ -549,6 +562,10 @@
   --breakpoint-tablet: 768px;
   --breakpoint-desktop: 1280px;
   --breakpoint-wide: 1600px;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-ui: 250ms;
+  --duration-entrance: 600ms;
 }
 
 @theme inline {

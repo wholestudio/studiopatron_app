@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { whyHomeownersContent, type WhyUsCard } from './content/why-homeowners';
 import { Container, Section } from '@/shared/components/layout';
 import { SectionHeader } from '@/shared/components/section-header';
+import { SmoothCorners } from '@/shared/components/ui';
 import { cn } from '@/shared/utils/cn';
 
 import '@/shared/styles/why-homeowners-section.css';
@@ -19,7 +20,7 @@ function WhyCard({ card }: { card: WhyUsCard }) {
   const hasDescription = Boolean(card.description);
 
   return (
-    <article className="sp-why-card">
+    <SmoothCorners as="article" className="sp-why-card">
       <Image
         src={card.image.src}
         alt={card.image.alt}
@@ -71,7 +72,7 @@ function WhyCard({ card }: { card: WhyUsCard }) {
           </p>
         </div>
       ) : null}
-    </article>
+    </SmoothCorners>
   );
 }
 
