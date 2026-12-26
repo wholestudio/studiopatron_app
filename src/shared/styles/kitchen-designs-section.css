@@ -1,0 +1,136 @@
+.sp-kitchen-designs.sp-section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: 2.875rem;
+  background: var(--surface);
+}
+
+.sp-kitchen-designs--more.sp-section {
+  padding-top: var(--section-padding-y);
+}
+
+.sp-kitchen-designs__grid {
+  width: 100%;
+}
+
+.sp-kd-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 464 / 639;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.sp-kd-card__image {
+  object-fit: cover;
+}
+
+.sp-kd-card__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(153, 153, 153, 0) 46.65%, var(--surface) 86.54%);
+  pointer-events: none;
+}
+
+.sp-kd-card__top {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-6);
+  padding-inline: var(--space-5);
+}
+
+.sp-kd-card__category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-height-md);
+  min-height: var(--button-height-md);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-s-size);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.sp-kd-card__wishlist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.sp-kd-card__wishlist-icon {
+  width: 1.375rem;
+  height: 1.3125rem;
+  object-fit: contain;
+}
+
+.sp-kd-card__bottom {
+  position: absolute;
+  inset-inline: var(--space-5);
+  bottom: var(--space-4);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sp-kd-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-s-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--type-body-s-line-height);
+  color: var(--black-60);
+}
+
+.sp-kd-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: 100%;
+  height: var(--button-height-sm);
+  color: var(--black-40);
+}
+
+.sp-kd-card__cta-label {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.sp-kd-card__cta-arrow {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .sp-kd-card__bottom {
+    inset-inline: var(--space-5);
+    bottom: var(--space-5);
+    gap: var(--space-3);
+  }
+}

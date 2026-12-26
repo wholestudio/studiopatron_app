@@ -72,7 +72,7 @@ export function GalleryThatSpeaksSection() {
               </div>
             </div>
 
-            <div className="sp-gts-stage tablet:px-[var(--space-9)] w-full px-0">
+            <div className="sp-gts-stage">
               <InteractiveGrid
                 className="sp-gts-grid"
                 items={items}

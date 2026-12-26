@@ -1,7 +1,26 @@
+.sp-footer-band__section.sp-section,
+.sp-footer-seo.sp-section {
+  padding-inline: var(--grid-margin-mobile);
+}
+
 .sp-footer-band__section.sp-section {
   padding-block: 0;
 }
 
 .sp-footer-seo.sp-section {
   background: #000000;
+}
+
+@media (min-width: 768px) {
+  .sp-footer-band__section.sp-section,
+  .sp-footer-seo.sp-section {
+    padding-inline: var(--grid-margin-tablet);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sp-footer-band__section.sp-section,
+  .sp-footer-seo.sp-section {
+    padding-inline: var(--layout-gap-x);
+  }
 }

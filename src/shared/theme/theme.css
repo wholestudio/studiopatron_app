@@ -2,6 +2,8 @@
   --surface: #ffffff;
   --surface-alt: #f6f5f3;
   --surface-sunken: #edebe7;
+  --surface-warm: #fbf2e8;
+  --accent-gold: #aa8439;
   --surface-inverse: #0e0e0e;
   --line: #e4e1dc;
   --line-strong: #8f8b85;
@@ -24,6 +26,7 @@
   --button-primary: #171a20;
   --primary-300: #6d6d6d;
   --dropdown-muted: #5c5e62;
+  --filter-muted: #5a5854;
   --dropdown-divider: #e2e2e280;
   --black-60: #666666;
   --black-40: #999999;
@@ -115,7 +118,7 @@
   --header-nav-design-gap: 0.625rem;
   --header-nav-design-radius: 6.25rem;
 
-  --header-cta-to-profile: clamp(1.5rem, 4vw + 0.75rem, 6.25rem);
+  --header-cta-to-profile: 3.75rem;
   --header-profile-size: 1rem;
 
   --dropdown-card-width: 14.825012rem;

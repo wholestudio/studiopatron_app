@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useId, useState } from 'react';
 
 import { experienceContent, type ExperienceMediaSlide } from './content/experience';
-import { Container, Panel, Section } from '@/shared/components/layout';
+import { Panel, Section } from '@/shared/components/layout';
 import { SectionHeader } from '@/shared/components/section-header';
 import { cn } from '@/shared/utils/cn';
 
@@ -126,27 +126,25 @@ export function ExperienceSection({ content = experienceContent }: ExperienceSec
 
   return (
     <Section className="sp-exp" aria-labelledby="experience-heading">
-      <Container>
-        <Panel>
-          <div className="sp-exp-layout">
-            <div className="sp-exp-header">
-              <SectionHeader
-                title={content.title}
-                subtitle={content.subtitle}
-                maxWidth="var(--marketing-header-max-experience)"
-                titleId="experience-heading"
-              />
-            </div>
-            <div className="sp-exp-stage">
-              <ExperienceMedia
-                slides={content.slides}
-                activeIndex={activeIndex}
-                onSelect={setActiveIndex}
-              />
-            </div>
+      <Panel>
+        <div className="sp-exp-layout">
+          <div className="sp-exp-header">
+            <SectionHeader
+              title={content.title}
+              subtitle={content.subtitle}
+              maxWidth="var(--marketing-header-max-experience)"
+              titleId="experience-heading"
+            />
           </div>
-        </Panel>
-      </Container>
+          <div className="sp-exp-stage">
+            <ExperienceMedia
+              slides={content.slides}
+              activeIndex={activeIndex}
+              onSelect={setActiveIndex}
+            />
+          </div>
+        </div>
+      </Panel>
     </Section>
   );
 }

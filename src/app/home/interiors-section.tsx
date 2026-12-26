@@ -32,15 +32,7 @@ const interiors = [
   {
     title: 'Kids Bed Room',
     href: `${routes.designIdeas}/kids-bedroom-designs`,
-  },
-  {
-    title: 'Living Room',
-    href: `${routes.designIdeas}/living-room-designs`,
-  },
-  {
-    title: 'Dining Room',
-    href: `${routes.designIdeas}/dining-room-designs`,
-  },
+  }
 ] as const;
 
 const cardImage = '/images/New%20folder/final.png';
@@ -80,46 +72,44 @@ export function InteriorsSection() {
             titleId="interiors-heading"
             maxWidth="53.375rem"
           />
-          <div className="tablet:px-[var(--space-9)] w-full px-0">
-            <ul className="tablet:gap-x-[var(--space-5)] tablet:gap-y-[var(--space-6)] desktop:grid-cols-4 mx-auto grid w-full grid-cols-2 gap-x-[var(--space-2)] gap-y-[var(--space-4)]">
-              {interiors.map((item) => (
-                <li key={item.title} className="w-full min-w-0">
-                  <div className="group border-line bg-surface tablet:h-[450px] relative h-[280px] w-full overflow-hidden rounded-[var(--radius-m)] border">
-                    <Image
-                      src={cardImage}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1280px) 25vw, 50vw"
-                      className="object-cover transition-opacity duration-700 ease-in-out group-hover:opacity-0"
-                    />
-                    <Image
-                      src={cardHoverImage}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1280px) 25vw, 50vw"
-                      className="object-cover opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100"
-                    />
-                    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(153,153,153,0)_46.65%,#FFFFFF_86.54%)]" />
-                    <div className="tablet:inset-x-[var(--space-5)] tablet:bottom-[var(--space-5)] tablet:gap-[var(--space-3)] absolute inset-x-[var(--space-2)] bottom-[var(--space-2)] z-10 flex flex-col gap-[var(--space-1)]">
-                      <h3 className="type-heading-3 text-text-primary">{item.title}</h3>
-                      <p className="type-body text-black-60 tablet:block desktop:h-[44px] hidden">
-                        {description}
-                      </p>
-                      <Link
-                        href={item.href}
-                        className="text-black-40 inline-flex h-[var(--button-height-sm)] w-fit max-w-full items-center gap-[var(--space-2)]"
-                      >
-                        <span className="font-sans text-[16px] leading-[1.5] font-medium tracking-[0.2em] uppercase">
-                          Explore
-                        </span>
-                        <ExploreArrow />
-                      </Link>
-                    </div>
+          <ul className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {interiors.slice(0, 6).map((item) => (
+              <li key={item.title} className="w-full min-w-0">
+                <div className="group border-line bg-surface relative aspect-[464/639] w-full overflow-hidden rounded-[var(--radius-m)] border">
+                  <Image
+                    src={cardImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-opacity duration-700 ease-in-out group-hover:opacity-0"
+                  />
+                  <Image
+                    src={cardHoverImage}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(153,153,153,0)_46.65%,#FFFFFF_86.54%)]" />
+                  <div className="tablet:inset-x-[var(--space-5)] tablet:bottom-[var(--space-5)] tablet:gap-[var(--space-3)] absolute inset-x-[var(--space-4)] bottom-[var(--space-4)] z-10 flex flex-col gap-[var(--space-2)]">
+                    <h3 className="type-heading-3 text-text-primary">{item.title}</h3>
+                    <p className="type-body text-black-60 tablet:block desktop:h-[44px] hidden">
+                      {description}
+                    </p>
+                    <Link
+                      href={item.href}
+                      className="text-black-40 inline-flex h-[var(--button-height-sm)] w-fit max-w-full items-center gap-[var(--space-2)]"
+                    >
+                      <span className="font-sans text-[16px] leading-[1.5] font-medium tracking-[0.2em] uppercase">
+                        Explore
+                      </span>
+                      <ExploreArrow />
+                    </Link>
                   </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Panel>
       </Container>
     </Section>

@@ -1,6 +1,19 @@
 .sp-exp.sp-section {
   background: var(--surface);
   padding-block: 0;
+  padding-inline: var(--grid-margin-mobile);
+}
+
+@media (min-width: 768px) {
+  .sp-exp.sp-section {
+    padding-inline: var(--grid-margin-tablet);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sp-exp.sp-section {
+    padding-inline: var(--layout-gap-x);
+  }
 }
 
 .sp-exp-layout {

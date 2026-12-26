@@ -1,0 +1,110 @@
+.sp-rdb.sp-section {
+  width: 100%;
+  padding-inline: var(--grid-margin-mobile);
+  background: var(--surface);
+}
+
+@media (min-width: 768px) {
+  .sp-rdb.sp-section {
+    padding-inline: var(--grid-margin-tablet);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sp-rdb.sp-section {
+    padding-inline: var(--layout-gap-x);
+  }
+}
+
+.sp-rdb__banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 22rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  isolation: isolate;
+}
+
+.sp-rdb__image {
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.sp-rdb__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 34rem;
+  gap: var(--space-6);
+  padding-block: var(--space-7);
+  padding-inline: var(--space-6);
+  text-align: left;
+}
+
+.sp-rdb__copy {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 29.375rem;
+  gap: 1.25rem;
+}
+
+.sp-rdb__eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.sp-rdb__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--surface-inverse);
+}
+
+.sp-rdb__description {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.sp-rdb__cta {
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .sp-rdb__banner {
+    height: 26.125rem;
+    min-height: 0;
+  }
+
+  .sp-rdb__content {
+    max-width: calc(29.375rem + 3.5rem);
+    padding-block: 0;
+    padding-inline: 3.5rem 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .sp-rdb__content {
+    max-width: calc(29.375rem + 5.625rem);
+    padding-inline-start: 5.625rem;
+  }
+}
