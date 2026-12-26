@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 
 import {
@@ -7,6 +8,7 @@ import {
   DesignInspirationTrigger,
   MoreTrigger,
 } from '@/shared/components/navigation/design-inspiration-menu';
+import { routes } from '@/shared/constants/routes';
 
 type NavId = 'design' | 'cities' | 'projects' | 'more' | 'how' | 'offerings' | 'calculator';
 
@@ -43,24 +45,24 @@ export function DesktopNav() {
           <CitiesTrigger className={classFor('cities')} />
         </NavItem>
         <NavItem id="projects">
-          <button type="button" className={classFor('projects')}>
+          <Link href={routes.projects} className={classFor('projects')}>
             Projects
-          </button>
+          </Link>
         </NavItem>
         <NavItem id="how">
-          <button type="button" className={classFor('how')}>
+          <Link href={routes.howItWorks} className={classFor('how')}>
             How it Works
-          </button>
+          </Link>
         </NavItem>
         <NavItem id="offerings">
-          <button type="button" className={classFor('offerings')}>
+          <Link href={routes.offerings} className={classFor('offerings')}>
             Offerings
-          </button>
+          </Link>
         </NavItem>
         <NavItem id="calculator">
-          <button type="button" className={classFor('calculator')}>
+          <Link href={routes.calculator} className={classFor('calculator')}>
             Price Calculator
-          </button>
+          </Link>
         </NavItem>
         <NavItem id="more">
           <MoreTrigger className={classFor('more')} />

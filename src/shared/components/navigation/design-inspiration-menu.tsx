@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   createContext,
   useCallback,
@@ -11,36 +12,51 @@ import {
   type ReactNode,
 } from 'react';
 
-const categories = [
+import { routes } from '@/shared/constants/routes';
+
+type CategoryItem = {
+  title: string;
+  description: string;
+  image: string | null;
+  href?: string;
+};
+
+const categories: readonly CategoryItem[] = [
   {
     title: 'Modular Kitchen',
     description: 'L-shaped, parallel and island layouts built for everyday cooking.',
     image: '/images/header-dropdown/Modular_Kitchen.png',
+    href: routes.modularKitchen,
   },
   {
     title: 'Wardrobe',
     description: 'Sliding and hinged wardrobes with smart storage inside.',
     image: '/images/header-dropdown/wardrobe.png',
+    href: routes.wardrobe,
   },
   {
     title: 'Living Room',
     description: 'TV units, seating and décor for the room you live in most.',
     image: '/images/header-dropdown/living_room.png',
+    href: routes.livingRoom,
   },
   {
     title: 'Master Bedroom',
     description: 'Calm, restful bedrooms with beds, side tables and storage.',
     image: '/images/header-dropdown/master_bedroom.png',
+    href: routes.masterBedroom,
   },
   {
     title: 'Kids Bedroom',
     description: 'Playful, safe rooms with study corners that grow with them.',
     image: '/images/header-dropdown/kids_bedroom.png',
+    href: routes.kidsBedroom,
   },
   {
     title: 'Crockery Units',
     description: 'Display cabinets that keep your dinnerware close and on show.',
     image: null,
+    href: routes.crockeryUnits,
   },
 ] as const;
 
@@ -55,6 +71,7 @@ type HeaderMenuContextValue = {
   active: HeaderMenuId | null;
   show: (id: HeaderMenuId) => void;
   toggle: (id: HeaderMenuId) => void;
+  close: () => void;
   scheduleHide: () => void;
 };
 
@@ -98,6 +115,13 @@ export function DesignInspirationProvider({ children }: { children: ReactNode })
     setActive(id);
   }, []);
 
+  const close = useCallback(() => {
+    clearTimer();
+    activeRef.current = null;
+    pinnedRef.current = false;
+    setActive(null);
+  }, []);
+
   const scheduleHide = useCallback(() => {
     if (pinnedRef.current) return;
     clearTimer();
@@ -137,7 +161,7 @@ export function DesignInspirationProvider({ children }: { children: ReactNode })
   }, [active]);
 
   return (
-    <HeaderMenuContext.Provider value={{ active, show, toggle, scheduleHide }}>
+    <HeaderMenuContext.Provider value={{ active, show, toggle, close, scheduleHide }}>
       {children}
     </HeaderMenuContext.Provider>
   );
@@ -165,7 +189,7 @@ export function DesignInspirationTrigger({ className }: { className: string }) {
 }
 
 export function DesignInspirationPanel() {
-  const { active, show, scheduleHide } = useHeaderMenu();
+  const { active, show, close, scheduleHide } = useHeaderMenu();
 
   if (active !== 'design') return null;
 
@@ -185,41 +209,80 @@ export function DesignInspirationPanel() {
                   key={category.title}
                   className="flex h-[var(--dropdown-card-height)] w-[var(--dropdown-card-width)] flex-col gap-[var(--dropdown-card-gap)]"
                 >
-                  <div className="relative h-[var(--dropdown-image-height)] w-full">
-                    {category.image ? (
-                      <Image
-                        src={category.image}
-                        alt=""
-                        fill
-                        sizes="237px"
-                        className="object-contain"
-                      />
-                    ) : null}
-                  </div>
-                  <div className="relative h-[var(--dropdown-content-height)] w-full">
-                    <p
-                      className={`${menuType} text-button-primary flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold`}
+                  {category.href ? (
+                    <Link
+                      href={category.href}
+                      onClick={close}
+                      className="relative block h-[var(--dropdown-image-height)] w-full"
                     >
-                      {category.title}
-                    </p>
+                      {category.image ? (
+                        <Image
+                          src={category.image}
+                          alt={category.title}
+                          fill
+                          sizes="237px"
+                          className="object-contain"
+                        />
+                      ) : null}
+                    </Link>
+                  ) : (
+                    <div className="relative h-[var(--dropdown-image-height)] w-full">
+                      {category.image ? (
+                        <Image
+                          src={category.image}
+                          alt=""
+                          fill
+                          sizes="237px"
+                          className="object-contain"
+                        />
+                      ) : null}
+                    </div>
+                  )}
+                  <div className="relative h-[var(--dropdown-content-height)] w-full">
+                    {category.href ? (
+                      <Link
+                        href={category.href}
+                        onClick={close}
+                        className={`${menuType} text-button-primary flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold`}
+                      >
+                        {category.title}
+                      </Link>
+                    ) : (
+                      <p
+                        className={`${menuType} text-button-primary flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold`}
+                      >
+                        {category.title}
+                      </p>
+                    )}
                     <p
                       className={`${menuType} text-dropdown-muted mt-[var(--dropdown-content-gap)] text-center text-[13px] font-normal`}
                     >
                       {category.description}
                     </p>
                     <div className="absolute top-[var(--dropdown-explore-top)] left-[var(--dropdown-explore-left)] flex h-[var(--dropdown-footer-height)] w-[var(--dropdown-footer-width)] items-center justify-between">
-                      <button
-                        type="button"
-                        className={`${menuType} text-button-primary cursor-pointer text-[13px] font-normal underline`}
-                      >
-                        Explore
-                      </button>
-                      <button
-                        type="button"
+                      {category.href ? (
+                        <Link
+                          href={category.href}
+                          onClick={close}
+                          className={`${menuType} text-button-primary cursor-pointer text-[13px] font-normal underline`}
+                        >
+                          Explore
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className={`${menuType} text-button-primary cursor-pointer text-[13px] font-normal underline`}
+                        >
+                          Explore
+                        </button>
+                      )}
+                      <Link
+                        href={routes.calculator}
+                        onClick={close}
                         className={`${menuType} text-button-primary cursor-pointer text-[13px] font-normal whitespace-nowrap underline`}
                       >
                         Get Estimate
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </li>
@@ -253,11 +316,13 @@ const cities = [
     title: 'Hyderabad',
     description: 'L-shaped, parallel and island layouts built for everyday cooking.',
     image: '/images/header-dropdown/Hyderabad.png',
+    href: routes.hyderabad,
   },
   {
     title: 'Vizag',
     description: 'L-shaped, parallel and island layouts built for everyday cooking.',
     image: '/images/header-dropdown/Vizag.png',
+    href: routes.vizag,
   },
 ] as const;
 
@@ -283,7 +348,7 @@ export function CitiesTrigger({ className }: { className: string }) {
 }
 
 export function CitiesPanel() {
-  const { active, show, scheduleHide } = useHeaderMenu();
+  const { active, show, close, scheduleHide } = useHeaderMenu();
 
   if (active !== 'cities') return null;
 
@@ -303,15 +368,21 @@ export function CitiesPanel() {
                   key={city.title}
                   className="flex w-[var(--dropdown-card-width)] flex-col gap-[var(--dropdown-card-gap)]"
                 >
-                  <div className="relative h-[var(--dropdown-image-height)] overflow-hidden rounded-[20px]">
-                    <Image src={city.image} alt="" fill sizes="237px" className="object-cover" />
-                  </div>
+                  <Link
+                    href={city.href}
+                    onClick={close}
+                    className="relative block h-[var(--dropdown-image-height)] overflow-hidden rounded-[20px]"
+                  >
+                    <Image src={city.image} alt={city.title} fill sizes="237px" className="object-cover" />
+                  </Link>
                   <div className="flex flex-col gap-[var(--dropdown-content-gap)]">
-                    <p
+                    <Link
+                      href={city.href}
+                      onClick={close}
                       className={`${menuType} text-button-primary flex h-[var(--dropdown-title-height)] items-center justify-center text-[18px] font-bold`}
                     >
                       {city.title}
-                    </p>
+                    </Link>
                     <p
                       className={`${menuType} text-dropdown-muted text-center text-[13px] font-normal`}
                     >
@@ -344,10 +415,15 @@ export function CitiesPanel() {
   );
 }
 
-const moreItems = ['Refer a Friend', 'Career', 'About Us', 'Contact Us'] as const;
+const moreItems = [
+  { label: 'Refer a Friend', href: routes.refer },
+  { label: 'Career', href: routes.career },
+  { label: 'About Us', href: routes.about },
+  { label: 'Contact Us', href: routes.contact },
+] as const;
 
 export function MoreTrigger({ className }: { className: string }) {
-  const { active, show, toggle, scheduleHide } = useHeaderMenu();
+  const { active, show, toggle, close, scheduleHide } = useHeaderMenu();
   const open = active === 'more';
 
   return (
@@ -369,14 +445,15 @@ export function MoreTrigger({ className }: { className: string }) {
             aria-label="More"
             className="bg-surface flex min-w-[168px] flex-col gap-4 rounded-[16px] p-4 shadow-[0_8px_28px_rgba(23,26,32,0.12)]"
           >
-            {moreItems.map((label) => (
-              <button
-                key={label}
-                type="button"
-                className="text-button-primary cursor-pointer text-left font-[family-name:var(--font-figtree)] text-[16px] leading-none font-normal tracking-normal whitespace-nowrap"
+            {moreItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={close}
+                className="text-button-primary text-left font-[family-name:var(--font-figtree)] text-[16px] leading-none font-normal tracking-normal whitespace-nowrap"
               >
-                {label}
-              </button>
+                {item.label}
+              </Link>
             ))}
           </nav>
         </div>

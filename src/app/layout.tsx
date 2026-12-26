@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond, Figtree, Inter, Jost } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { ClosingCtaSection } from '@/app/home/closing-cta-section';
+import { FaqSection } from '@/app/home/faq-section';
 import { Footer } from '@/shared/components/footer';
 import { AnnouncementBar } from '@/shared/components/announcement-bar';
 import { Header } from '@/shared/components/header';
@@ -23,7 +25,7 @@ const figtree = Figtree({
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: ['300', '400', '500', '700'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
@@ -81,7 +83,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SkipLink />
           <AnnouncementBar />
           <Header />
-          <Main>{children}</Main>
+          <Main>
+            {children}
+            <FaqSection />
+            <ClosingCtaSection />
+          </Main>
           <Footer />
         </AppProviders>
       </body>

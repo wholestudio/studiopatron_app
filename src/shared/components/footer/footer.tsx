@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { footerContent, type FooterSeoBlock } from '@/shared/content/footer';
-import { Container, Panel, Section } from '@/shared/components/layout';
+import { Panel, Section } from '@/shared/components/layout';
 import { routes } from '@/shared/constants/routes';
 
 import '@/shared/styles/footer.css';
@@ -54,15 +54,14 @@ export function Footer() {
         />
 
         <Section className="sp-footer-band__section relative z-10">
-          <Container>
-            <Panel
-              className="flex w-full flex-col"
-              style={{
-                paddingTop: 'var(--marketing-footer-pad-top)',
-                paddingBottom: 'var(--space-10)',
-              }}
-            >
-              <div className="desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-[var(--marketing-footer-column-gap)] flex flex-col gap-[var(--space-10)]">
+          <Panel
+            className="flex w-full flex-col"
+            style={{
+              paddingTop: 'var(--marketing-footer-pad-top)',
+              paddingBottom: 'var(--space-10)',
+            }}
+          >
+            <div className="desktop:flex-row desktop:items-start desktop:justify-between desktop:gap-[var(--marketing-footer-column-gap)] flex flex-col gap-[var(--space-10)]">
                 <div className="desktop:w-[var(--marketing-footer-logo-width)] flex w-full shrink-0 flex-col items-center gap-[var(--space-5)]">
                   <Link
                     href={routes.home}
@@ -127,29 +126,27 @@ export function Footer() {
                     </div>
                   ))}
                 </nav>
-              </div>
+            </div>
 
-              <p
-                className="text-text-inverse m-0 text-center font-sans font-[var(--font-weight-regular)]"
-                style={{
-                  marginTop: 'var(--marketing-footer-copyright-gap)',
-                  fontSize: 'var(--marketing-footer-copyright-size)',
-                  lineHeight: 1.5,
-                }}
-              >
-                {content.copyright}
-              </p>
-            </Panel>
-          </Container>
+            <p
+              className="text-text-inverse m-0 text-center font-sans font-[var(--font-weight-regular)]"
+              style={{
+                marginTop: 'var(--marketing-footer-copyright-gap)',
+                fontSize: 'var(--marketing-footer-copyright-size)',
+                lineHeight: 1.5,
+              }}
+            >
+              {content.copyright}
+            </p>
+          </Panel>
         </Section>
       </div>
 
       <Section className="sp-footer-seo border-t border-white/10 bg-black">
-        <Container>
-          <Panel
-            className="flex w-full flex-col"
-            style={{ gap: 'calc(var(--layout-gap-y) / 2)' }}
-          >
+        <Panel
+          className="flex w-full flex-col"
+          style={{ gap: 'calc(var(--layout-gap-y) / 2)' }}
+        >
             {content.seo.flatMap((block) =>
               block.paragraphs.map((paragraph, index) => (
                 <p
@@ -164,8 +161,7 @@ export function Footer() {
                 </p>
               )),
             )}
-          </Panel>
-        </Container>
+        </Panel>
       </Section>
     </footer>
   );

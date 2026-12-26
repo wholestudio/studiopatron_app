@@ -83,9 +83,9 @@ export const footerContent: FooterContent = {
     {
       title: 'Company',
       links: [
-        { href: '/terms', label: 'Terms & Conditions' },
+        { href: routes.terms, label: 'Terms & Conditions' },
         { href: routes.about, label: 'About us' },
-        { href: '/privacy', label: 'Privacy' },
+        { href: routes.privacy, label: 'Privacy' },
         { href: routes.contact, label: 'Our Locations' },
       ],
     },

@@ -1,11 +1,30 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useId, useState } from 'react';
 
-import { conversionNavigation, primaryNavigation } from '@/infra/config/navigation';
+import { routes } from '@/shared/constants/routes';
 import { cn } from '@/shared/utils/cn';
 
-const desktopParityLabels = ['Offerings', 'Price Calculator', 'Refer a Friend', 'Career'] as const;
+const mobileLinks = [
+  { label: 'Design Inspiration', href: routes.designIdeas },
+  { label: 'Modular Kitchen', href: routes.modularKitchen },
+  { label: 'Wardrobe', href: routes.wardrobe },
+  { label: 'Living Room', href: routes.livingRoom },
+  { label: 'Master Bedroom', href: routes.masterBedroom },
+  { label: 'Kids Bedroom', href: routes.kidsBedroom },
+  { label: 'Crockery Units', href: routes.crockeryUnits },
+  { label: 'Hyderabad', href: routes.hyderabad },
+  { label: 'Vizag', href: routes.vizag },
+  { label: 'Projects', href: routes.projects },
+  { label: 'How it Works', href: routes.howItWorks },
+  { label: 'Offerings', href: routes.offerings },
+  { label: 'Price Calculator', href: routes.calculator },
+  { label: 'Refer a Friend', href: routes.refer },
+  { label: 'Career', href: routes.career },
+  { label: 'About Us', href: routes.about },
+  { label: 'Contact Us', href: routes.contact },
+] as const;
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -76,74 +95,17 @@ export function MobileNav() {
       >
         <nav>
           <ul className="flex flex-col gap-[var(--space-3)]">
-            {primaryNavigation.map((item) => (
+            {mobileLinks.map((item) => (
               <li key={item.label}>
-                <button
-                  type="button"
-                  className="text-title text-text-primary block w-full py-[var(--space-1)] text-left"
-                  onClick={close}
-                >
-                  {item.label}
-                </button>
-                {item.children ? (
-                  <ul className="mt-[var(--space-2)] ml-[var(--space-4)] flex flex-col gap-[var(--space-2)]">
-                    {item.children.map((child) => (
-                      <li key={child.label}>
-                        <button
-                          type="button"
-                          className="text-body-s text-text-secondary block w-full py-[var(--space-1)] text-left"
-                          onClick={close}
-                        >
-                          {child.label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-          <ul className="border-line mt-[var(--space-6)] flex flex-col gap-[var(--space-3)] border-t pt-[var(--space-6)]">
-            {desktopParityLabels.map((label) => (
-              <li key={label}>
-                <button
-                  type="button"
-                  className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
-                  onClick={close}
-                >
-                  {label}
-                </button>
-              </li>
-            ))}
-            {conversionNavigation.map((item) => (
-              <li key={item.label}>
-                <button
-                  type="button"
+                <Link
+                  href={item.href}
                   className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
                   onClick={close}
                 >
                   {item.label}
-                </button>
+                </Link>
               </li>
             ))}
-            <li>
-              <button
-                type="button"
-                className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
-                onClick={close}
-              >
-                Cart
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="text-body text-text-primary block w-full py-[var(--space-1)] text-left"
-                onClick={close}
-              >
-                Sign in
-              </button>
-            </li>
           </ul>
         </nav>
       </div>

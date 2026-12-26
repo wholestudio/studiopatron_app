@@ -1,7 +1,19 @@
 .sp-fly.sp-section {
   background: var(--surface);
-
   padding-block: var(--section-padding-y);
+  padding-inline: var(--grid-margin-mobile);
+}
+
+@media (min-width: 768px) {
+  .sp-fly.sp-section {
+    padding-inline: var(--grid-margin-tablet);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sp-fly.sp-section {
+    padding-inline: var(--layout-gap-x);
+  }
 }
 
 .sp-fly-layout {

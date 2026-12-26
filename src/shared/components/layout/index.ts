@@ -3,6 +3,7 @@ export { CatalogPage } from './catalog-page';
 export { Container } from './container';
 export type { PageContainerProps } from './container';
 export { Panel } from './panel';
+export { PlaceholderPage } from './placeholder-page';
 export type { PanelProps } from './panel';
 export { Section } from './section';
 export type { SectionProps } from './section';
